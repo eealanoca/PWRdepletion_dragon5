@@ -1,0 +1,314 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Neutron balance and the loss of multiplication}
+
+Integrating Eq.~\eqref{eq:transport} over the lattice volume and
+angle removes the net current by Eq.~\eqref{eq:reflection}.
+Neutrons transferred between groups by ordinary scattering are
+counted once as a loss and once as a gain. The remaining balance
+relates production by fission, \(\mathcal P_f\), to the
+net collision loss rate, \(\mathcal L\),
+\begin{equation}
+ \kinf=\frac{\mathcal P_f}{\mathcal L},\qquad
+ \mathcal P_f=
+ \int_V\sum_g\nu_g\Sigma_{f,g}(\mathbf r)\phi_g(\mathbf r)\,\dd V .
+ \label{eq:globalbalance}
+\end{equation}
+Ordinary capture and absorption in fission enter \(\mathcal L\).
+Any net neutron gain from non-fission reactions is included in
+the effective loss term with the opposite sign. The same flux
+normalization appears in both rates and cancels in their ratio.
+For the fresh state, the sums of the two-group DRAGON5
+\texttt{NU*FISSION} and \texttt{ABSORPTION} edits are
+\(1.328275\) and \(0.999997\), respectively. Their ratio is
+\(1.3282790\). Appendix~\ref{app:complement} reports the balance
+for the other states with an assembly-integrated edit.
+
+The initial drop of \(0.0481610\) coincides with the buildup
+of \iso{135}{Xe} to \(\XeEarly\,\nunit\) at \(0.1\,\burnunit\).
+The \iso{135}{I} decay channel and direct fission feed the
+xenon inventory. Radioactive decay and neutron absorption remove
+it. A representative balance is
+\begin{equation}
+ \frac{\dd N_{\rm Xe}}{\dd t}=
+    Y_{\rm Xe}R_f+\lambda_{\rm I}N_{\rm I}
+    -\left(\lambda_{\rm Xe}
+       +\sum_g\sigma_{a,\rm Xe,g}\phi_g\right)N_{\rm Xe}.
+ \label{eq:xe}
+\end{equation}
+The xenon contribution increases the loss term through thermal
+capture. Other reactions and the evolving spectrum also contribute
+to the initial change in \(\kinf\). At the end of irradiation
+the fuel-volume-averaged \iso{149}{Sm} density, another thermal
+absorber, reaches \(7.59100\times10^{-8}\,\nunit\).
+
+Over the full irradiation interval, the mean U-235 density fell
+by \(\UDepleted\,\%\), while Pu-239 grew to
+\(1.20134\times10^{-4}\,\nunit\) (Fig.~\ref{fig:inventory}).
+The U-235 loss reduces its contribution to the fission source.
+Capture in U-238 supplies fissile Pu-239 through the chain in
+Eq.~\eqref{eq:puchain}. These captures contribute to neutron loss and breed material
+that can later sustain fission.
+The resulting U-235 depletion, plutonium buildup, fission-product
+absorption, and spectrum redistribution jointly determine the
+steady decrease in \(\mathcal P_f/\mathcal L\).
+The ratio of integrated thermal to higher-energy flux also
+falls, from \(0.214553\) in fresh fuel to \(0.169832\) at
+\(30\,\burnunit\). The diagnostics are taken from the same
+calculations as the depletion history.
+
+\subsection{Transverse redistribution during irradiation}
+
+The power estimator uses the \texttt{EDIHFC} heat-production density
+and the corresponding fuel-region volume in the octant. For a
+fuel-pin location \(r=(i,j)\), let \(h_m\) and \(V'_m\) be the printed
+heat-density measure and volume per axial centimeter of ring \(m\).
+The unnormalized heat measure in each region is computed from the
+energy-production cross section
+\begin{equation}
+ h_m^\ast=\sum_g \phi_{m,g}\,\Sigma_{E,m,g},
+ \qquad \Sigma_{E,m,g}=\sum_i N_{i,m}\sigma_{E,i,g},
+ \label{eq:heat}
+\end{equation}
+where \(\sigma_E\) is the library energy-production cross section.
+The two ring contributions are divided by the octant volume
+fraction \(q_r\), and the resulting pin values are normalized to
+their mean over the 264 fuel pins,
+\begin{equation}
+ \widetilde P_r=\frac{\sum_{m\in r}h_m V'_m}{q_r},\qquad
+ p_r=\frac{\widetilde P_r}{\langle \widetilde P\rangle_{\rm fuel}} .
+ \label{eq:pinpower}
+\end{equation}
+For an octant interior pin \(q_r=1\). Pins on its symmetry
+axes or diagonal have \(q_r=1/2\). An equivalent calculation
+uses the common full-ring volume in both terms of the ratio.
+The normalization cancels the common energy-conversion factor
+in the printed heat-density measure.
+
+The exposure of each pin was reconstructed by trapezoidal
+integration over the 22 nominal transport states,
+\begin{equation}
+ b_r(b_n)\simeq
+    \sum_{\ell=1}^n
+        (b_\ell-b_{\ell-1})\frac{p_r(b_\ell)+p_r(b_{\ell-1})}{2} .
+ \label{eq:localburn}
+\end{equation}
+This estimator uses equal initial heavy-metal mass per full fuel pin.
+The mean reconstructed exposure is the nominal exposure because
+the mean of \(p_r\) is unity at each state. For any field \(f\),
+the discrete gradient indicator is
+\begin{equation}
+ G_r(f)=\max_{s\in\mathcal V_r}\frac{|f_s-f_r|}{1.25984\ \mathrm{cm}},
+ \label{eq:grad}
+\end{equation}
+where \(\mathcal V_r\) contains fuel pins one lattice pitch away
+along either transverse direction. The indicator assigns the
+contrast of a neighboring pair to both pins. The maps exclude
+tube cells from that operation.
+
+Figures~\ref{fig:irr}, \ref{fig:temp}, and \ref{fig:rods}
+pair each 3D pin field with a plan-view heat map using a common
+color scale. Each fuel pin is shown as a slightly transparent
+bar. In the signed difference fields, the bars extend above
+or below the dashed zero plane. In the other fields, the bars
+start at the lower limit of the plotted scale. On the right,
+each colored cell is one fuel pin. The geometric coordinates
+\((i,j)=(0,0)\) identify the central instrument tube. Circular
+symbols identify the 24 guide tubes. The plot height represents
+the value of the field in the panel; the model is a transverse
+two-dimensional transport calculation. The extrema callouts
+give one representative in the symmetry octant and the number
+of equivalent or tied fuel pins on the full lattice.
+
+The nominal power and exposure distributions in Fig.~\ref{fig:irr}
+reflect both spatial differences in moderation and accumulated
+irradiation. The minimum relative fuel power remained in the
+corners, while the peak shifted from \((4,3)\) in fresh fuel
+to \((5,4)\) at \(30\,\burnunit\), both adjacent to guide tubes
+in the representative octant. The reconstructed exposure ranged
+from \(27.889\,\burnunit\) at the corners to \(31.283\,\burnunit\)
+at \((5,4)\) and equivalent pins. The highest exposure gradient,
+\(1.082\,\burnunit/\mathrm{cm}\), included the pair of pins
+\((6,5)\) and \((7,5)\). The exposure gradient integrates the
+history of local power differences and can persist as the
+instantaneous power distribution changes.
+
+\begin{figure}[p]
+ \MapPlate{%
+  \MapRow{AFresh}{(a) Fresh relative fuel power}{\(p_r\)}{guide open}
+  \MapRow{AEnd}{(b) Relative fuel power at 30 GWd/tHM}{\(p_r\)}{guide open}
+  \MapRow{ABurn}{(c) Reconstructed local exposure}{\(\burnunit\)}{guide open}
+  \MapRow{AGrad}{(d) Exposure gradient}{\(\burnunit/\mathrm{cm}\)}{guide open}}
+ \caption{Nominal irradiation fields reconstructed from DRAGON5 output.
+ The first two rows share the relative-power scale.}
+ \label{fig:irr}
+\end{figure}
+
+\subsection{Moderator and fuel temperature feedback}
+
+The perturbations were evaluated about the same fuel inventory.
+The net water-density change at fixed pressure was \(-2.87\,\%\).
+Fewer hydrogen atoms per unit volume reduce the rate of moderating
+collisions. At fixed microscopic cross section, the contribution of
+water hydrogen to the scattering probability per unit length is
+\begin{equation}
+ \Sigma_{s,\mathrm H,g}
+ =N_{\mathrm{H,w}}\sigma_{s,\mathrm H,g},\qquad
+ \left.\frac{N_{\mathrm{H,w}}(580)}{N_{\mathrm{H,w}}(570)}\right|_P
+ =\frac{0.71187214}{0.73291192}=0.97129 .
+ \label{eq:moderator-density}
+\end{equation}
+In the calculated lattice, the lower water density reduced the ratio
+of thermal to higher-energy flux. The reduced
+thermal fraction of the fission source is consistent with the
+negative moderator coefficient. This response includes both the
+density change and the temperature dependence of the water
+scattering law. Soluble boron is zero in the model, so boron
+dilution contributes no moderator feedback here. The diagnostic
+uses the condensed fluxes \(\Phi_1,\Phi_2\) and production rates
+from the \texttt{EDI:} assembly edit. For a condensed group \(G\)
+and an integrated reaction rate \(R_x\), the quantities are
+\begin{align}
+ \Phi_G&=\int_V\sum_{g\in G}\phi_g(\mathbf r)\,\dd V,\qquad
+ R_{x,G}=\int_V\sum_{g\in G}\Sigma_{x,g}(\mathbf r)
+                           \phi_g(\mathbf r)\,\dd V,\\
+ \overline\Sigma_{x,G}&=\frac{R_{x,G}}{\Phi_G},\qquad
+ S_{\rm th}=\frac{(\nu R_f)_2}{(\nu R_f)_1+(\nu R_f)_2}.
+ \label{eq:condense}
+\end{align}
+This weighting preserves the integrated rate within each group for
+the computed flux. For example, in the reference case at
+\(15\,\burnunit\), the native integrated fluxes give
+\(\Phi_2/\Phi_1=6.35816/36.8160=0.172701\).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Assembly-integrated DRAGON5 spectrum diagnostics from
+  \texttt{EDI:}. The boundary between the two groups is
+  \(0.625\ \mathrm{eV}\).}
+  \label{tab:spectrum}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Case & Thermal-to-higher-energy flux & Thermal share of \(\nu R_f\) \\
+    \midrule
+    \SpectrumRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The fuel perturbation changes the temperature assigned to the fuel
+mixtures while preserving the reference water density and geometry.
+Doppler broadening spreads absorption resonances into adjacent
+energies. In a self-shielded fuel region, the flux depression is
+strongest near the center of a resonance. Broadening increases
+effective absorption where this flux depression is weaker.
+For a fixed resonance energy and isotope mass, the characteristic
+Doppler width is proportional to \(\sqrt{T_f}\). The temperature
+step therefore changes this scale by
+\begin{equation}
+ \frac{\Delta E_D(1110)}{\Delta E_D(1100)}
+ =\sqrt{\frac{1110}{1100}}=1.00454.
+ \label{eq:doppler}
+\end{equation}
+The width ratio describes the broadening scale. The calculated
+coefficient includes the flux and cross-section response.
+The U-238 resonances make this mechanism important in a low-enriched
+uranium oxide lattice~\cite{hebert,dragonmanual}. Table~\ref{tab:spectrum}
+shows that the fuel-temperature branch changes the broad spectrum
+ratio less than the moderator branch. An assembly-integrated
+two-group spectrum describes the redistribution across the energy
+boundary. The resonance mechanism acts within the underlying
+99-group calculation.
+
+For a perturbation, the plotted difference is
+\(\Delta p_r=100(p_r^{\rm branch}-p_r^{\rm ref})\), in percentage
+points (pp). For the moderator case, the largest reduction
+was \(-0.073\) pp at \((5,3)\) near a guide tube. The greatest
+increase was \(0.050\) pp at \((8,1)\) on the outer row.
+In the fuel-temperature case, the extrema were about
+\(-0.00085\) pp at \((8,7)\) and \(0.00068\) pp at \((2,0)\).
+The maximum gradient indicators were \(0.05666\) and
+\(0.00055\ \mathrm{pp/cm}\), respectively. Figure~\ref{fig:temp}
+uses a narrower scale for the fuel branch to display its small
+differences. Propagating half a digit of the printed heat
+densities through the pin normalization yields a bound of about
+\(0.00057\) pp on the fuel-branch difference from listing
+rounding alone. The spatial pattern in that branch is consequently
+sensitive to data precision. The imposed material temperatures
+are uniform within each branch; the plotted gradients refer to
+the response of transverse power.
+
+\begin{figure}[p]
+ \MapPlate{%
+  \MapRow{TMChange}{(a) Moderator temperature increase}{\(\Delta p_r\) (pp)}{guide open}
+  \MapRow{TFChange}{(b) Fuel temperature increase}{\(\Delta p_r\) (pp)}{guide open}
+  \MapRow{TMGradient}{(c) Moderator-response gradient}{pp/cm}{guide open}
+  \MapRow{TFGradient}{(d) Fuel-response gradient}{pp/cm}{guide open}}
+ \caption{Transverse power response to the two independent
+ \(+10\ \mathrm K\) perturbations. Each row has an explicit
+ scale. The magnified fuel-temperature response is comparable
+ to the precision of the printed heat edits.}
+ \label{fig:temp}
+\end{figure}
+
+\subsection{Absorber insertion and transverse redistribution}
+
+Insertion replaces part of the guide-tube water with the
+boron-bearing annulus and its structural layers. In the modeled
+material, \iso{10}{B} provides a strong neutron-absorption channel
+through \((n,\alpha)\). The local rate for that channel can be
+written as
+\begin{equation}
+ R_{n\alpha,10}(\mathbf r)=N_{\mathrm{B10}}(\mathbf r)
+       \sum_g \sigma_{n\alpha,10,g}\phi_g(\mathbf r) .
+ \label{eq:absorber-rate}
+\end{equation}
+The source of B-10 in the assembly model is the absorber mixture
+in the inserted guide tubes. The branch also modifies local moderation
+because it displaces water. The thermal share of the fission source
+decreases in the inserted configuration. The calculated reactivity
+worth is the net response to the composition and geometric changes
+in that branch. The guide tubes contribute the same set of insert
+positions throughout the calculation, while the central instrument
+tube retains its original configuration.
+
+In the inserted branch, the normalized power response is spatially
+structured around the guide tubes and the outer rows of fuel
+(Fig.~\ref{fig:rods}). The peak power moves from
+\((5,4)\) in the reference to the four pins immediately
+around the instrument tube. The greatest reduction in local
+power is \(6.753\) pp near the guides at \((5,4)\), and the
+greatest increase is \(10.388\) pp in the corners. The
+highest insertion-response gradient is \(5.059\ \mathrm{pp/cm}\)
+and includes \((6,5)\) and \((7,5)\), where the guide-tube
+region transitions to the outer rows. The minimum gradient,
+\(0.562\ \mathrm{pp/cm}\), occurs in the corners.
+The mean change among the \NumAdjacent\ fuel pins with a directly
+adjacent guide tube is \(\RodAdjacent\) pp. The mean change among
+the other pins is \(\RodOther\) pp. Each map is normalized to the
+mean fuel power of its own state. A positive local difference
+therefore represents a larger share of the modeled assembly's fuel
+power in that pin.
+
+\begin{figure}[p]
+ \MapPlate{%
+  \MapRow{RRef}{(a) Reference relative fuel power}{\(p_r\)}{guide open}
+  \MapRow{RWith}{(b) Relative fuel power with absorbers}{\(p_r\)}{guide inserted}
+  \MapRow{RChange}{(c) Insertion response}{\(\Delta p_r\) (pp)}{guide inserted}
+  \MapRow{RGradient}{(d) Insertion-response gradient}{pp/cm}{guide inserted}}
+ \caption{Pin-level redistribution at \(15\,\burnunit\) after
+ absorber insertion. Open and filled guide symbols identify the
+ water-filled and inserted tube configurations.}
+ \label{fig:rods}
+\end{figure}
+
+\subsection{Scope of the estimates}
+
+These calculations describe a reflective lattice at the prescribed
+temperatures, geometry, and depletion history. The thermal coefficients
+are finite differences at \(15\,\burnunit\). The reported extrema come
+from the pinwise solution and the available resolution of the heat
+edits. The model treats the absorber geometry as a transverse insert
+at every guide position.
+\FloatBarrier

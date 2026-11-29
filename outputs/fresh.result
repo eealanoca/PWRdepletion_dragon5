@@ -1,0 +1,1213 @@
+
+OPENMP DISPLAY ENVIRONMENT BEGIN
+  _OPENMP = '201511'
+  OMP_DYNAMIC = 'FALSE'
+  OMP_NESTED = 'FALSE'
+  OMP_NUM_THREADS = '2'
+  OMP_SCHEDULE = 'DYNAMIC'
+  OMP_PROC_BIND = 'FALSE'
+  OMP_PLACES = ''
+  OMP_STACKSIZE = '0'
+  OMP_WAIT_POLICY = 'PASSIVE'
+  OMP_THREAD_LIMIT = '4294967295'
+  OMP_MAX_ACTIVE_LEVELS = '1'
+  OMP_NUM_TEAMS = '0'
+  OMP_TEAMS_THREAD_LIMIT = '0'
+  OMP_CANCELLATION = 'FALSE'
+  OMP_DEFAULT_DEVICE = '0'
+  OMP_MAX_TASK_PRIORITY = '0'
+  OMP_DISPLAY_AFFINITY = 'FALSE'
+  OMP_AFFINITY_FORMAT = 'level %L thread %i affinity %A'
+  OMP_ALLOCATOR = 'omp_default_mem_alloc'
+  OMP_TARGET_OFFLOAD = 'DEFAULT'
+OPENMP DISPLAY ENVIRONMENT END
+* CLE-2000 VERS 3.0 * R.ROY, EPM COPYRIGHT 1999 *                                                                          LINE
+! Fresh PWR assembly and infinite multiplication factor.                                                                   0001
+LINKED_LIST GeoSS GeoMoc TrSS TrMoc Micro Shield Sys Flux PinEdit ;                                                        0002
+SEQ_BINARY Tracks ;                                                                                                        0003
+SEQ_ASCII Surf ;                                                                                                           0004
+MODULE GEO: SYBILT: G2S: SALT: MCCGT: LIB: USS: ASM: FLU: EVO: UTL:                                                        0005
+GREP: EDI: DELETE: END: ;                                                                                                  0006
+REAL kinf ;                                                                                                                0007
+GeoSS := GEO: :: CAR2D 9 9                                                                                                 0008
+X- DIAG X+ REFL Y- SYME Y+ DIAG                                                                                            0009
+CELL                                                                                                                       0010
+I   P10 P20 G   P40 P50 G   P70 P80                                                                                        0011
+P11 P21 P31 P41 P51 P61 P71 P81                                                                                            0012
+P22 P32 P42 P52 P62 P72 P82                                                                                                0013
+G   P43 P53 G   P73 P83                                                                                                    0014
+P44 P54 P64 P74 P84                                                                                                        0015
+G   P65 P75 P85                                                                                                            0016
+P66 P76 P86                                                                                                                0017
+P77 P87                                                                                                                    0018
+P88                                                                                                                        0019
+::: P10 := GEO: CARCEL 4                                                                                                   0020
+MESHX 0.0 1.25984 MESHY 0.0 1.25984                                                                                        0021
+RADIUS 0.0 0.28961326 0.409575                                                                                             0022
+0.417830 0.474830                                                                                                          0023
+MIX 7 8 2 3 1 ;                                                                                                            0024
+::: P20 := GEO: P10 MIX 9 10 2 3 1 ;                                                                                       0025
+::: P40 := GEO: P10 MIX 11 12 2 3 1 ;                                                                                      0026
+::: P50 := GEO: P10 MIX 13 14 2 3 1 ;                                                                                      0027
+::: P70 := GEO: P10 MIX 15 16 2 3 1 ;                                                                                      0028
+::: P80 := GEO: P10 MIX 17 18 2 3 1 ;                                                                                      0029
+::: P11 := GEO: P10 MIX 19 20 2 3 1 ;                                                                                      0030
+::: P21 := GEO: P10 MIX 21 22 2 3 1 ;                                                                                      0031
+::: P31 := GEO: P10 MIX 23 24 2 3 1 ;                                                                                      0032
+::: P41 := GEO: P10 MIX 25 26 2 3 1 ;                                                                                      0033
+::: P51 := GEO: P10 MIX 27 28 2 3 1 ;                                                                                      0034
+::: P61 := GEO: P10 MIX 29 30 2 3 1 ;                                                                                      0035
+::: P71 := GEO: P10 MIX 31 32 2 3 1 ;                                                                                      0036
+::: P81 := GEO: P10 MIX 33 34 2 3 1 ;                                                                                      0037
+::: P22 := GEO: P10 MIX 35 36 2 3 1 ;                                                                                      0038
+::: P32 := GEO: P10 MIX 37 38 2 3 1 ;                                                                                      0039
+::: P42 := GEO: P10 MIX 39 40 2 3 1 ;                                                                                      0040
+::: P52 := GEO: P10 MIX 41 42 2 3 1 ;                                                                                      0041
+::: P62 := GEO: P10 MIX 43 44 2 3 1 ;                                                                                      0042
+::: P72 := GEO: P10 MIX 45 46 2 3 1 ;                                                                                      0043
+::: P82 := GEO: P10 MIX 47 48 2 3 1 ;                                                                                      0044
+::: P43 := GEO: P10 MIX 49 50 2 3 1 ;                                                                                      0045
+::: P53 := GEO: P10 MIX 51 52 2 3 1 ;                                                                                      0046
+::: P73 := GEO: P10 MIX 53 54 2 3 1 ;                                                                                      0047
+::: P83 := GEO: P10 MIX 55 56 2 3 1 ;                                                                                      0048
+::: P44 := GEO: P10 MIX 57 58 2 3 1 ;                                                                                      0049
+::: P54 := GEO: P10 MIX 59 60 2 3 1 ;                                                                                      0050
+::: P64 := GEO: P10 MIX 61 62 2 3 1 ;                                                                                      0051
+::: P74 := GEO: P10 MIX 63 64 2 3 1 ;                                                                                      0052
+::: P84 := GEO: P10 MIX 65 66 2 3 1 ;                                                                                      0053
+::: P65 := GEO: P10 MIX 67 68 2 3 1 ;                                                                                      0054
+::: P75 := GEO: P10 MIX 69 70 2 3 1 ;                                                                                      0055
+::: P85 := GEO: P10 MIX 71 72 2 3 1 ;                                                                                      0056
+::: P66 := GEO: P10 MIX 73 74 2 3 1 ;                                                                                      0057
+::: P76 := GEO: P10 MIX 75 76 2 3 1 ;                                                                                      0058
+::: P86 := GEO: P10 MIX 77 78 2 3 1 ;                                                                                      0059
+::: P77 := GEO: P10 MIX 79 80 2 3 1 ;                                                                                      0060
+::: P87 := GEO: P10 MIX 81 82 2 3 1 ;                                                                                      0061
+::: P88 := GEO: P10 MIX 83 84 2 3 1 ;                                                                                      0062
+::: I := GEO: CARCEL 2                                                                                                     0063
+MESHX 0.0 1.25984 MESHY 0.0 1.25984                                                                                        0064
+RADIUS 0.0 0.571500 0.612000 MIX 1 4 1 ;                                                                                   0065
+::: G := GEO: I ;                                                                                                          0066
+;                                                                                                                          0067
+GeoMoc := GEO: :: CAR2D 9 9                                                                                                0068
+X- DIAG X+ REFL Y- SYME Y+ DIAG                                                                                            0069
+CELL                                                                                                                       0070
+I   P10 P20 G   P40 P50 G   P70 P80                                                                                        0071
+P11 P21 P31 P41 P51 P61 P71 P81                                                                                            0072
+P22 P32 P42 P52 P62 P72 P82                                                                                                0073
+G   P43 P53 G   P73 P83                                                                                                    0074
+P44 P54 P64 P74 P84                                                                                                        0075
+G   P65 P75 P85                                                                                                            0076
+P66 P76 P86                                                                                                                0077
+P77 P87                                                                                                                    0078
+P88                                                                                                                        0079
+MESHX 0.00000000 1.25984000 2.51968000 3.77952000 5.03936000                                                               0080
+6.29920000 7.55904000 8.81888000 10.07872000 11.33856000                                                                   0081
+MESHY 0.00000000 1.25984000 2.51968000 3.77952000 5.03936000                                                               0082
+6.29920000 7.55904000 8.81888000 10.07872000 11.33856000                                                                   0083
+::: P10 := GEO: CARCEL 4                                                                                                   0084
+MESHX 0.0 1.25984 MESHY 0.0 1.25984                                                                                        0085
+RADIUS 0.0 0.28961326 0.409575                                                                                             0086
+0.417830 0.474830                                                                                                          0087
+MIX 7 8 2 3 1 ;                                                                                                            0088
+::: P20 := GEO: P10 MIX 9 10 2 3 1 ;                                                                                       0089
+::: P40 := GEO: P10 MIX 11 12 2 3 1 ;                                                                                      0090
+::: P50 := GEO: P10 MIX 13 14 2 3 1 ;                                                                                      0091
+::: P70 := GEO: P10 MIX 15 16 2 3 1 ;                                                                                      0092
+::: P80 := GEO: P10 MIX 17 18 2 3 1 ;                                                                                      0093
+::: P11 := GEO: P10 MIX 19 20 2 3 1 ;                                                                                      0094
+::: P21 := GEO: P10 MIX 21 22 2 3 1 ;                                                                                      0095
+::: P31 := GEO: P10 MIX 23 24 2 3 1 ;                                                                                      0096
+::: P41 := GEO: P10 MIX 25 26 2 3 1 ;                                                                                      0097
+::: P51 := GEO: P10 MIX 27 28 2 3 1 ;                                                                                      0098
+::: P61 := GEO: P10 MIX 29 30 2 3 1 ;                                                                                      0099
+::: P71 := GEO: P10 MIX 31 32 2 3 1 ;                                                                                      0100
+::: P81 := GEO: P10 MIX 33 34 2 3 1 ;                                                                                      0101
+::: P22 := GEO: P10 MIX 35 36 2 3 1 ;                                                                                      0102
+::: P32 := GEO: P10 MIX 37 38 2 3 1 ;                                                                                      0103
+::: P42 := GEO: P10 MIX 39 40 2 3 1 ;                                                                                      0104
+::: P52 := GEO: P10 MIX 41 42 2 3 1 ;                                                                                      0105
+::: P62 := GEO: P10 MIX 43 44 2 3 1 ;                                                                                      0106
+::: P72 := GEO: P10 MIX 45 46 2 3 1 ;                                                                                      0107
+::: P82 := GEO: P10 MIX 47 48 2 3 1 ;                                                                                      0108
+::: P43 := GEO: P10 MIX 49 50 2 3 1 ;                                                                                      0109
+::: P53 := GEO: P10 MIX 51 52 2 3 1 ;                                                                                      0110
+::: P73 := GEO: P10 MIX 53 54 2 3 1 ;                                                                                      0111
+::: P83 := GEO: P10 MIX 55 56 2 3 1 ;                                                                                      0112
+::: P44 := GEO: P10 MIX 57 58 2 3 1 ;                                                                                      0113
+::: P54 := GEO: P10 MIX 59 60 2 3 1 ;                                                                                      0114
+::: P64 := GEO: P10 MIX 61 62 2 3 1 ;                                                                                      0115
+::: P74 := GEO: P10 MIX 63 64 2 3 1 ;                                                                                      0116
+::: P84 := GEO: P10 MIX 65 66 2 3 1 ;                                                                                      0117
+::: P65 := GEO: P10 MIX 67 68 2 3 1 ;                                                                                      0118
+::: P75 := GEO: P10 MIX 69 70 2 3 1 ;                                                                                      0119
+::: P85 := GEO: P10 MIX 71 72 2 3 1 ;                                                                                      0120
+::: P66 := GEO: P10 MIX 73 74 2 3 1 ;                                                                                      0121
+::: P76 := GEO: P10 MIX 75 76 2 3 1 ;                                                                                      0122
+::: P86 := GEO: P10 MIX 77 78 2 3 1 ;                                                                                      0123
+::: P77 := GEO: P10 MIX 79 80 2 3 1 ;                                                                                      0124
+::: P87 := GEO: P10 MIX 81 82 2 3 1 ;                                                                                      0125
+::: P88 := GEO: P10 MIX 83 84 2 3 1 ;                                                                                      0126
+::: I := GEO: CARCEL 2                                                                                                     0127
+MESHX 0.0 1.25984 MESHY 0.0 1.25984                                                                                        0128
+RADIUS 0.0 0.571500 0.612000 MIX 1 4 1 ;                                                                                   0129
+::: G := GEO: I ;                                                                                                          0130
+;                                                                                                                          0131
+TrSS := SYBILT: GeoSS :: EDIT 0 MAXR 500 MAXZ 1000000                                                                      0132
+QUA2 20 3 DP01 ;                                                                                                           0133
+Surf := G2S: GeoMoc :: EDIT 0 ;                                                                                            0134
+TrMoc Tracks := SALT: Surf :: EDIT 0 ALLG BATCH 100                                                                        0135
+TSPC EQW2 8 20.0 REND ;                                                                                                    0136
+TrMoc := MCCGT: TrMoc Tracks :: EDIT 0                                                                                     0137
+CACB 4 AAC 80 TMT EPSI 1.0E-5 MCU 10000 ;                                                                                  0138
+Micro := LIB: :: EDIT 0                                                                                                    0139
+DEPL LIB: DRAGON FIL: DRGLIB                                                                                               0140
+NMIX 84 CTRA APOL SUBG                                                                                                     0141
+MIXS LIB: DRAGON FIL: DRGLIB                                                                                               0142
+MIX 1 570.0 NOEV                                                                                                           0143
+H1_H2O = H1_H2O 4.899950208E-02                                                                                            0144
+O16 = O16 2.449975104E-02                                                                                                  0145
+MIX 2 620.0 NOEV GAS He4 = He4 2.5E-05                                                                                     0146
+MIX 3 620.0 6.44 NOEV                                                                                                      0147
+Zr90 = Zr90 4.97934143E-01                                                                                                 0148
+Zr91 = Zr91 1.09796280E-01                                                                                                 0149
+Zr92 = Zr92 1.69670912E-01                                                                                                 0150
+Zr94 = Zr94 1.75690643E-01                                                                                                 0151
+Zr96 = Zr96 2.89080206E-02                                                                                                 0152
+Sn120 = Sn120 1.45000000E-02                                                                                               0153
+Fe56 = Fe56 1.50000000E-03                                                                                                 0154
+Cr52 = Cr52 1.00000000E-03                                                                                                 0155
+Ni58 = Ni58 1.00000000E-03                                                                                                 0156
+MIX 4 570.0 6.44 NOEV                                                                                                      0157
+Zr90 = Zr90 4.97934143E-01                                                                                                 0158
+Zr91 = Zr91 1.09796280E-01                                                                                                 0159
+Zr92 = Zr92 1.69670912E-01                                                                                                 0160
+Zr94 = Zr94 1.75690643E-01                                                                                                 0161
+Zr96 = Zr96 2.89080206E-02                                                                                                 0162
+Sn120 = Sn120 1.45000000E-02                                                                                               0163
+Fe56 = Fe56 1.50000000E-03                                                                                                 0164
+Cr52 = Cr52 1.00000000E-03                                                                                                 0165
+Ni58 = Ni58 1.00000000E-03                                                                                                 0166
+MIX 5 570.0 1.27 NOEV                                                                                                      0167
+C12 = C12 0.0217119                                                                                                        0168
+B10 = B10 0.0144015                                                                                                        0169
+B11 = B11 0.0637690                                                                                                        0170
+O16 = O16 0.4235216                                                                                                        0171
+Al27 = Al27 0.4765959                                                                                                      0172
+MIX 7 1100.0 EVOL                                                                                                          0173
+U234 = U234 5.658682933E-06 1                                                                                              0174
+U235 = U235 7.043170235E-04 1                                                                                              0175
+U238 = U238 2.247970514E-02 1                                                                                              0176
+O16 = O16 4.637936169E-02                                                                                                  0177
+U236 = U236 0.000000000E+00 1                                                                                              0178
+Pu239 = Pu239 0.000000000E+00 1                                                                                            0179
+Pu240 = Pu240 0.000000000E+00 1                                                                                            0180
+Pu241 = Pu241 0.000000000E+00 1                                                                                            0181
+Pu242 = Pu242 0.000000000E+00 1                                                                                            0182
+MIX 8 COMB 7 1.0                                                                                                           0183
+MIX 9 COMB 7 1.0                                                                                                           0184
+MIX 10 COMB 7 1.0                                                                                                          0185
+MIX 11 COMB 7 1.0                                                                                                          0186
+MIX 12 COMB 7 1.0                                                                                                          0187
+MIX 13 COMB 7 1.0                                                                                                          0188
+MIX 14 COMB 7 1.0                                                                                                          0189
+MIX 15 COMB 7 1.0                                                                                                          0190
+MIX 16 COMB 7 1.0                                                                                                          0191
+MIX 17 COMB 7 1.0                                                                                                          0192
+MIX 18 COMB 7 1.0                                                                                                          0193
+MIX 19 COMB 7 1.0                                                                                                          0194
+MIX 20 COMB 7 1.0                                                                                                          0195
+MIX 21 COMB 7 1.0                                                                                                          0196
+MIX 22 COMB 7 1.0                                                                                                          0197
+MIX 23 COMB 7 1.0                                                                                                          0198
+MIX 24 COMB 7 1.0                                                                                                          0199
+MIX 25 COMB 7 1.0                                                                                                          0200
+MIX 26 COMB 7 1.0                                                                                                          0201
+MIX 27 COMB 7 1.0                                                                                                          0202
+MIX 28 COMB 7 1.0                                                                                                          0203
+MIX 29 COMB 7 1.0                                                                                                          0204
+MIX 30 COMB 7 1.0                                                                                                          0205
+MIX 31 COMB 7 1.0                                                                                                          0206
+MIX 32 COMB 7 1.0                                                                                                          0207
+MIX 33 COMB 7 1.0                                                                                                          0208
+MIX 34 COMB 7 1.0                                                                                                          0209
+MIX 35 COMB 7 1.0                                                                                                          0210
+MIX 36 COMB 7 1.0                                                                                                          0211
+MIX 37 COMB 7 1.0                                                                                                          0212
+MIX 38 COMB 7 1.0                                                                                                          0213
+MIX 39 COMB 7 1.0                                                                                                          0214
+MIX 40 COMB 7 1.0                                                                                                          0215
+MIX 41 COMB 7 1.0                                                                                                          0216
+MIX 42 COMB 7 1.0                                                                                                          0217
+MIX 43 COMB 7 1.0                                                                                                          0218
+MIX 44 COMB 7 1.0                                                                                                          0219
+MIX 45 COMB 7 1.0                                                                                                          0220
+MIX 46 COMB 7 1.0                                                                                                          0221
+MIX 47 COMB 7 1.0                                                                                                          0222
+MIX 48 COMB 7 1.0                                                                                                          0223
+MIX 49 COMB 7 1.0                                                                                                          0224
+MIX 50 COMB 7 1.0                                                                                                          0225
+MIX 51 COMB 7 1.0                                                                                                          0226
+MIX 52 COMB 7 1.0                                                                                                          0227
+MIX 53 COMB 7 1.0                                                                                                          0228
+MIX 54 COMB 7 1.0                                                                                                          0229
+MIX 55 COMB 7 1.0                                                                                                          0230
+MIX 56 COMB 7 1.0                                                                                                          0231
+MIX 57 COMB 7 1.0                                                                                                          0232
+MIX 58 COMB 7 1.0                                                                                                          0233
+MIX 59 COMB 7 1.0                                                                                                          0234
+MIX 60 COMB 7 1.0                                                                                                          0235
+MIX 61 COMB 7 1.0                                                                                                          0236
+MIX 62 COMB 7 1.0                                                                                                          0237
+MIX 63 COMB 7 1.0                                                                                                          0238
+MIX 64 COMB 7 1.0                                                                                                          0239
+MIX 65 COMB 7 1.0                                                                                                          0240
+MIX 66 COMB 7 1.0                                                                                                          0241
+MIX 67 COMB 7 1.0                                                                                                          0242
+MIX 68 COMB 7 1.0                                                                                                          0243
+MIX 69 COMB 7 1.0                                                                                                          0244
+MIX 70 COMB 7 1.0                                                                                                          0245
+MIX 71 COMB 7 1.0                                                                                                          0246
+MIX 72 COMB 7 1.0                                                                                                          0247
+MIX 73 COMB 7 1.0                                                                                                          0248
+MIX 74 COMB 7 1.0                                                                                                          0249
+MIX 75 COMB 7 1.0                                                                                                          0250
+MIX 76 COMB 7 1.0                                                                                                          0251
+MIX 77 COMB 7 1.0                                                                                                          0252
+MIX 78 COMB 7 1.0                                                                                                          0253
+MIX 79 COMB 7 1.0                                                                                                          0254
+MIX 80 COMB 7 1.0                                                                                                          0255
+MIX 81 COMB 7 1.0                                                                                                          0256
+MIX 82 COMB 7 1.0                                                                                                          0257
+MIX 83 COMB 7 1.0                                                                                                          0258
+MIX 84 COMB 7 1.0                                                                                                          0259
+;                                                                                                                          0260
+Shield := USS: Micro TrSS :: EDIT 0 PASS 2 ARM GRMIN 18 ;                                                                  0261
+Sys := ASM: Shield TrMoc Tracks :: EDIT 0 ARM ;                                                                            0262
+Flux := FLU: Sys Shield TrMoc Tracks :: EDIT 1 TYPE K EXTE 1.0E-7 ;                                                        0263
+GREP: Flux :: GETVAL 'K-EFFECTIVE' 1 >>kinf<< ;                                                                            0264
+Sys := DELETE: Sys ;                                                                                                       0265
+ECHO "PWR_KINF" 0.0 kinf ;                                                                                                 0266
+ECHO "PWR_PIN_POWER" 0.0 ;                                                                                                 0267
+PinEdit := EDI: Shield TrMoc Flux :: EDIT 2 MERG MIX COND 0.0 SAVE ;                                                       0268
+PinEdit := DELETE: PinEdit ;                                                                                               0269
+ECHO "PWR_SPECTRUM" 0.0 ;                                                                                                  0270
+PinEdit := EDI: Shield TrMoc Flux :: EDIT 2 MERG COMP COND 0.625 0.0 SAVE ;                                                0271
+PinEdit := DELETE: PinEdit ;                                                                                               0272
+ECHO "PWR_RUN_OK" ;                                                                                                        0273
+END: ;                                                                                                                     0274
+QUIT .                                                                                                                     0275
+ 
+ DDDDDD   RRRRRR     AAA     GGGGG    OOOOO   NN     NN
+ DDDDDDD  RRRRRRR   AAAAA   GGGGGGG  OOOOOOO  NNN    NN
+ DD   DD  RR   RR  AA   AA  GG       OO   OO  NNNN   NN
+ DD   DD  RRRRRR   AA   AA  GG  GGG  OO   OO  NN NN  NN
+ DD   DD  RRRR     AAAAAAA  GG  GGG  OO   OO  NN  NN NN
+ DD   DD  RR RR    AAAAAAA  GG   GG  OO   OO  NN   NNNN
+ DDDDDDD  RR  RR   AA   AA  GGGGGGG  OOOOOOO  NN    NNN
+ DDDDDD   RR   RR  AA   AA   GGGGG    OOOOO   NN     NN
+
+ VERSION dragon 5  Version 5.1.0                                       $Date: 2025-09-11 09:15:00 -0400 (Thurs, 11 Sep 2025) $         
+ GROUPE D'ANALYSE NUCLEAIRE
+ ECOLE POLYTECHNIQUE DE MONTREAL
+
+
+
+ COPYRIGHT NOTICE FOR THIS VERSION OF dragon:
+ --------------------------------------------
+ Copyright (C) 2002 Ecole Polytechnique de Montreal 
+ This library is free software; you can redistribute it
+ and/or modify it under the terms of the GNU Lesser General
+ Public License as published by the Free Software Foundation;
+ either version 2.1 of the License, or (at your option) any
+ later version 
+
+
+
+
+->@BEGIN MODULE : GEO:        
+->@DESCRIPTION  : Geometry definition                                                     
+->@CREDITS      : A. Hebert                                                               
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P10         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P20         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P40         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P50         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P70         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P80         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P11         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P21         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P31         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P41         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P51         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P61         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P71         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P81         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P22         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P32         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P42         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P52         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P62         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P72         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P82         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P43         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P53         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P73         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P83         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P44         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P54         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P64         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P74         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P84         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P65         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P75         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P85         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P66         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P76         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P86         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P77         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P87         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P88         ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'I           ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'G           ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  1 GEOMETRY ON THE DIRECTORY NAMED '/           ' OF THE LCM OBJECT 'GeoSS       ' WITH TYPE CARTESIAN 2-D.
+->@END MODULE   : GEO:        
+-->>MODULE GEO:        : TIME SPENT=        0.008 MEMORY USAGE= 5.120E+02
+->@BEGIN MODULE : GEO:        
+->@DESCRIPTION  : Geometry definition                                                     
+->@CREDITS      : A. Hebert                                                               
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P10         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P20         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P40         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P50         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P70         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P80         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P11         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P21         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P31         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P41         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P51         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P61         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P71         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P81         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P22         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P32         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P42         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P52         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P62         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P72         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P82         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P43         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P53         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P73         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P83         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P44         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P54         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P64         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P74         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P84         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P65         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P75         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P85         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P66         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P76         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P86         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P77         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P87         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'P88         ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'I           ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  2 GEOMETRY ON THE DIRECTORY NAMED 'G           ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE 2-D RECT. CELL.
+
+ CREATION OF A LEVEL  1 GEOMETRY ON THE DIRECTORY NAMED '/           ' OF THE LCM OBJECT 'GeoMoc      ' WITH TYPE CARTESIAN 2-D.
+->@END MODULE   : GEO:        
+-->>MODULE GEO:        : TIME SPENT=        0.007 MEMORY USAGE= 2.560E+02
+->@BEGIN MODULE : SYBILT:     
+->@DESCRIPTION  : Sybil 2-D tracking                                                      
+->@CREDITS      : A. Hebert                                                               
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+->@END MODULE   : SYBILT:     
+-->>MODULE SYBILT:     : TIME SPENT=        0.002 MEMORY USAGE= 3.072E+03
+->@BEGIN MODULE : G2S:        
+->@DESCRIPTION  : Generate a surfacic file in SALOME format from a DRAGON geometry        
+->@CREDITS      : G. Civario                                                              
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+   At end of G2S:
+              383 segs or arcs
+              213 nodes
+              213 fluxes
+                1 macros
+                3 boundary conditions other than default
+->@END MODULE   : G2S:        
+-->>MODULE G2S:        : TIME SPENT=        0.066 MEMORY USAGE= 5.546E+04
+->@BEGIN MODULE : SALT:       
+->@DESCRIPTION  : Track calculations from a SALOME surfacic file                          
+->@CREDITS      : A. Hebert, X. Warin                                                     
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+ BEGIN                                                                           
+                                                                                 
+           DEFINE DOMAINE                                                        
+           ==============                                                        
+                                                                                 
+           1.main dimensions:                                                    
+                                                                                 
+ SEEKS => dimensions for geometry
+ *typgeo  nbfold  nbnode  nbelem  nbmacro  nbflux                                
+        7       0     213     383       1     213
+->@END MODULE   : SALT:       
+-->>MODULE SALT:       : TIME SPENT=        0.026 MEMORY USAGE= 0.000E+00
+->@BEGIN MODULE : MCCGT:      
+->@DESCRIPTION  : Method of characteristics in 2- and 3-D                                 
+->@CREDITS      : I. Suslov, R. Roy, R. Le Tellier, A. Hebert                             
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+->@END MODULE   : MCCGT:      
+-->>MODULE MCCGT:      : TIME SPENT=        0.002 MEMORY USAGE= 0.000E+00
+->@BEGIN MODULE : LIB:        
+->@DESCRIPTION  : Microscopic xs-library processing                                       
+->@CREDITS      : A. Hebert, G. Marleau                                                   
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+->@END MODULE   : LIB:        
+-->>MODULE LIB:        : TIME SPENT=       12.101 MEMORY USAGE= 2.124E+04
+->@BEGIN MODULE : USS:        
+->@DESCRIPTION  : Self-shielding by subgroup method                                       
+->@CREDITS      : A. Hebert                                                               
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+
+ USSDRV: NUMBER OF CORRELATED RESONANT ISOTOPES=   1
+         NUMBER OF CORRELATED FUEL MIXTURES=  78 IN RESONANT REGION  1
+
+ USSDRV: NUMBER OF CORRELATED RESONANT ISOTOPES=   1
+         NUMBER OF CORRELATED FUEL MIXTURES=  78 IN RESONANT REGION  2
+
+ USSDRV: NUMBER OF CORRELATED RESONANT ISOTOPES=   1
+         NUMBER OF CORRELATED FUEL MIXTURES=  78 IN RESONANT REGION  3
+
+ USSDRV: NUMBER OF CORRELATED RESONANT ISOTOPES=   1
+         NUMBER OF CORRELATED FUEL MIXTURES=  78 IN RESONANT REGION  1
+
+ USSDRV: NUMBER OF CORRELATED RESONANT ISOTOPES=   1
+         NUMBER OF CORRELATED FUEL MIXTURES=  78 IN RESONANT REGION  2
+
+ USSDRV: NUMBER OF CORRELATED RESONANT ISOTOPES=   1
+         NUMBER OF CORRELATED FUEL MIXTURES=  78 IN RESONANT REGION  3
+->@END MODULE   : USS:        
+-->>MODULE USS:        : TIME SPENT=       16.916 MEMORY USAGE= 2.408E+05
+->@BEGIN MODULE : ASM:        
+->@DESCRIPTION  : To built system matrices (CP and IC)                                    
+->@CREDITS      : A. Hebert, G. Marleau, R. Roy                                           
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+->@END MODULE   : ASM:        
+-->>MODULE ASM:        : TIME SPENT=        0.722 MEMORY USAGE= 0.000E+00
+->@BEGIN MODULE : FLU:        
+->@DESCRIPTION  : Solve the flux equations                                                
+->@CREDITS      : R. Roy, A. Hebert, G. Marleau                                           
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+
+
+
+
+ P. I. M.    SOLUTION TO TRANSPORT EQUATION
+
+ CALCULATION TYPE            =     K-INF
+ FORWARD/BACKWARD OPTION     =    DIRECT
+ (AN)ISOTROPY OPTION         = ISOTROPIC
+ FLUX SOLUTION DOOR          = ** MCCG   **
+ NB. OF GROUPS               =        99
+ NB. OF REGIONS              =       213
+ NB. OF UNKNOWNS PER GROUP   =       213
+ NB. OF LEAKAGE ZONES        =         1
+ MAX. OUTER ITERATIONS       =       425
+ MAX. THERMAL ITERATIONS     =       198
+ ACCELERATION SCHEME         =( 3 FREE, 3 ACCELERATED)
+ REBALANCING OPTION          = ON 
+ SELF-SCATTERING REDUCTION   = ON 
+ FUNDAMENTAL MODE            = ON 
+ EIGENVALUE TOLERANCE        =  1.000E-07
+ UNKNOWN OUTER TOLERANCE     =  5.000E-05
+ UNKNOWN INNER TOLERANCE     =  5.000E-05
+
+
+ USE TRANSPORT CORRECTED CROSS-SECTIONS
+ OUT(  0) EIG: PRC= 1.00E+00 TAR= 1.00E-07 KEFF= 1.392114E+00 BUCK= 0.00000E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.88E+01 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 9.54E-02 TAR= 5.00E-05 IGDEB=            2 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  3) FLX: PRC= 4.21E-02 TAR= 5.00E-05 IGDEB=            3 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  4) FLX: PRC= 1.89E-02 TAR= 5.00E-05 IGDEB=            3 ACCE=     1.29130
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  5) FLX: PRC= 8.41E-03 TAR= 5.00E-05 IGDEB=            7 ACCE=     1.60978
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  6) FLX: PRC= 6.40E-03 TAR= 5.00E-05 IGDEB=            8 ACCE=     1.71669
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  7) FLX: PRC= 5.77E-03 TAR= 5.00E-05 IGDEB=           15 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  8) FLX: PRC= 5.18E-03 TAR= 5.00E-05 IGDEB=           18 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  9) FLX: PRC= 4.51E-03 TAR= 5.00E-05 IGDEB=           21 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 10) FLX: PRC= 2.69E-03 TAR= 5.00E-05 IGDEB=           21 ACCE=     4.03940
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 11) FLX: PRC= 1.88E-03 TAR= 5.00E-05 IGDEB=           21 ACCE=     1.48230
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 12) FLX: PRC= 1.44E-03 TAR= 5.00E-05 IGDEB=           21 ACCE=     1.61547
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 13) FLX: PRC= 1.04E-03 TAR= 5.00E-05 IGDEB=           25 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 14) FLX: PRC= 7.16E-04 TAR= 5.00E-05 IGDEB=           28 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 15) FLX: PRC= 5.38E-04 TAR= 5.00E-05 IGDEB=           33 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 16) FLX: PRC= 6.81E-04 TAR= 5.00E-05 IGDEB=           33 ACCE=     3.71427
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 17) FLX: PRC= 5.34E-04 TAR= 5.00E-05 IGDEB=           33 ACCE=     2.01084
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 18) FLX: PRC= 4.45E-04 TAR= 5.00E-05 IGDEB=           33 ACCE=     1.71480
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=       31. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER    18 ITERATIONS.
+ OUT(  1) EIG: PRC= 4.81E-02 TAR= 1.00E-07 KEFF= 1.328247E+00 BUCK= 0.00000E+00
+ OUT(  1) FLX:                             FNOR= 7.528721E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 2.93E-02 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 8.74E-03 TAR= 5.00E-05 IGDEB=            2 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  3) FLX: PRC= 5.02E-03 TAR= 5.00E-05 IGDEB=            4 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  4) FLX: PRC= 3.78E-03 TAR= 5.00E-05 IGDEB=            5 ACCE=     1.56190
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  5) FLX: PRC= 2.87E-03 TAR= 5.00E-05 IGDEB=            7 ACCE=     1.39236
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  6) FLX: PRC= 2.22E-03 TAR= 5.00E-05 IGDEB=           12 ACCE=     1.46026
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  7) FLX: PRC= 1.74E-03 TAR= 5.00E-05 IGDEB=           18 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  8) FLX: PRC= 1.41E-03 TAR= 5.00E-05 IGDEB=           20 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  9) FLX: PRC= 1.16E-03 TAR= 5.00E-05 IGDEB=           22 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 10) FLX: PRC= 9.54E-04 TAR= 5.00E-05 IGDEB=           26 ACCE=     1.94079
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 11) FLX: PRC= 7.57E-04 TAR= 5.00E-05 IGDEB=           26 ACCE=     1.55149
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 12) FLX: PRC= 6.13E-04 TAR= 5.00E-05 IGDEB=           29 ACCE=     1.35424
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN( 13) FLX: PRC= 4.79E-04 TAR= 5.00E-05 IGDEB=           36 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=       33. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER    13 ITERATIONS.
+ OUT(  2) EIG: PRC= 2.33E-05 TAR= 1.00E-07 KEFF= 1.328278E+00 BUCK= 0.00000E+00
+ OUT(  2) FLX:                             FNOR= 7.528546E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.63E-03 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 5.33E-04 TAR= 5.00E-05 IGDEB=            3 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  3) FLX: PRC= 3.19E-04 TAR= 5.00E-05 IGDEB=           10 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        7. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     3 ITERATIONS.
+ OUT(  3) EIG: PRC= 1.94E-06 TAR= 1.00E-07 KEFF= 1.328275E+00 BUCK= 0.00000E+00
+ OUT(  3) FLX:                             FNOR= 7.528560E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 2.49E-04 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 2.14E-04 TAR= 5.00E-05 IGDEB=           10 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        5. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     2 ITERATIONS.
+ OUT(  4) EIG: PRC= 2.93E-07 TAR= 1.00E-07 KEFF= 1.328275E+00 BUCK= 0.00000E+00
+ OUT(  4) FLX:                             FNOR= 7.528563E-01 ACCE=     1.24653
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.92E-04 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 1.72E-04 TAR= 5.00E-05 IGDEB=           19 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        4. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     2 ITERATIONS.
+ OUT(  5) EIG: PRC= 2.14E-07 TAR= 1.00E-07 KEFF= 1.328275E+00 BUCK= 0.00000E+00
+ OUT(  5) FLX:                             FNOR= 7.528561E-01 ACCE=     0.82359
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.59E-04 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 1.45E-04 TAR= 5.00E-05 IGDEB=           23 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        5. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     2 ITERATIONS.
+ OUT(  6) EIG: PRC= 2.19E-07 TAR= 1.00E-07 KEFF= 1.328275E+00 BUCK= 0.00000E+00
+ OUT(  6) FLX:                             FNOR= 7.528559E-01 ACCE=     2.08037
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 9.93E-05 TAR= 5.00E-05 IGDEB=            1 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  2) FLX: PRC= 1.75E-04 TAR= 5.00E-05 IGDEB=           36 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        5. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     2 ITERATIONS.
+ OUT(  7) EIG: PRC= 9.86E-07 TAR= 1.00E-07 KEFF= 1.328277E+00 BUCK= 0.00000E+00
+ OUT(  7) FLX:                             FNOR= 7.528552E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 8.27E-05 TAR= 5.00E-05 IGDEB=           43 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT(  8) EIG: PRC= 2.25E-08 TAR= 1.00E-07 KEFF= 1.328277E+00 BUCK= 0.00000E+00
+ OUT(  8) FLX: PRC= 8.27E-05 TAR= 5.00E-05 FNOR= 7.528552E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.45E-04 TAR= 5.00E-05 IGDEB=           51 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT(  9) EIG: PRC= 1.01E-07 TAR= 1.00E-07 KEFF= 1.328277E+00 BUCK= 0.00000E+00
+ OUT(  9) FLX:                             FNOR= 7.528553E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 7.44E-05 TAR= 5.00E-05 IGDEB=           71 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 10) EIG: PRC= 1.12E-07 TAR= 1.00E-07 KEFF= 1.328277E+00 BUCK= 0.00000E+00
+ OUT( 10) FLX:                             FNOR= 7.528552E-01 ACCE=     3.96588
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 3.16E-04 TAR= 5.00E-05 IGDEB=           28 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 11) EIG: PRC= 1.82E-07 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 11) FLX:                             FNOR= 7.528553E-01 ACCE=     0.62291
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.41E-04 TAR= 5.00E-05 IGDEB=           97 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 12) EIG: PRC= 1.11E-08 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 12) FLX: PRC= 1.77E-04 TAR= 5.00E-05 FNOR= 7.528553E-01 ACCE=     1.34987
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.29E-04 TAR= 5.00E-05 IGDEB=           98 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 13) EIG: PRC= 1.52E-07 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 13) FLX:                             FNOR= 7.528555E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 8.05E-05 TAR= 5.00E-05 IGDEB=           97 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 14) EIG: PRC= 1.91E-08 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 14) FLX: PRC= 8.05E-05 TAR= 5.00E-05 FNOR= 7.528555E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 6.91E-05 TAR= 5.00E-05 IGDEB=           98 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 15) EIG: PRC= 6.21E-08 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 15) FLX: PRC= 6.91E-05 TAR= 5.00E-05 FNOR= 7.528554E-01 ACCE=     1.00000
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 1.18E-04 TAR= 5.00E-05 IGDEB=           97 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 16) EIG: PRC= 5.84E-08 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 16) FLX: PRC= 1.61E-04 TAR= 5.00E-05 FNOR= 7.528554E-01 ACCE=     1.36475
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 6.95E-05 TAR= 5.00E-05 IGDEB=           95 ACCE=     1.00000
+                  FIRST UNCONVERGED GROUP PRC= 0.00E+00
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        2. INTERNAL CONVERGENCE *NEARLY* REACHED AFTER     1 ITERATIONS.
+ OUT( 17) EIG: PRC= 9.26E-08 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 17) FLX: PRC= 5.91E-05 TAR= 5.00E-05 FNOR= 7.528555E-01 ACCE=     0.88764
+          M O C PARAMETERS:  CYCLIC - STIS 1 - SC SCHEME - TABULATED EXP                             
+          IN(  1) FLX: PRC= 3.83E-05 TAR= 5.00E-05 IGDEB=          100 ACCE=     1.00000
+ FLU2DR: NO LEAKAGE-> REBALANCING ON
+ FLU2DR: CPU TIME=        1. INTERNAL CONVERGENCE          REACHED AFTER     1 ITERATIONS.
+ OUT( 18) EIG: PRC= 7.63E-09 TAR= 1.00E-07 KEFF= 1.328276E+00 BUCK= 0.00000E+00
+ OUT( 18) FLX: PRC= 3.00E-05 TAR= 5.00E-05 FNOR= 7.528554E-01 ACCE=     0.75996
+ FLU2DR: CPU TIME=      112. EXTERNAL CONVERGENCE          REACHED AFTER    18 ITERATIONS.
+
+ ++ TRACKING CALLED=  53 TIMES FINAL KINF= 1.328276E+00 FINAL KEFF= 1.328276E+00 B2= 0.00000E+00 PRECISION= 7.63E-09
+ ++ TOTAL NUMBER OF FLUX CALCULATIONS=      4809
+->@END MODULE   : FLU:        
+-->>MODULE FLU:        : TIME SPENT=      112.184 MEMORY USAGE= 7.680E+02
+->@BEGIN MODULE : GREP:       
+->@DESCRIPTION  : No description available for this module                                
+->@CREDITS      : No author provided for this module                                      
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+-->>module GREP:       : time spent=        0.000 memory usage= 0.000E+00
+->@END MODULE   : GREP:       
+>|PWR_KINF  0.000000e+00  1.328276e+00                                                                                    |>0266
+>|PWR_PIN_POWER  0.000000e+00                                                                                             |>0267
+->@BEGIN MODULE : EDI:        
+->@DESCRIPTION  : Editing module                                                          
+->@CREDITS      : A. Hebert, G. Marleau                                                   
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+
+
+ MERGING INDEX:
+     1    4    1    1    3    2    8    7    1    3    2   10    9    1
+     4    1    1    3    2   12   11    1    3    2   14   13    1    4
+     1    1    3    2   16   15    1    3    2   18   17    1    3    2
+    20   19    1    3    2   22   21    1    3    2   24   23    1    3
+     2   26   25    1    3    2   28   27    1    3    2   30   29    1
+     3    2   32   31    1    3    2   34   33    1    3    2   36   35
+     1    3    2   38   37    1    3    2   40   39    1    3    2   42
+    41    1    3    2   44   43    1    3    2   46   45    1    3    2
+    48   47    1    4    1    1    3    2   50   49    1    3    2   52
+    51    1    4    1    1    3    2   54   53    1    3    2   56   55
+     1    3    2   58   57    1    3    2   60   59    1    3    2   62
+    61    1    3    2   64   63    1    3    2   66   65    1    4    1
+     1    3    2   68   67    1    3    2   70   69    1    3    2   72
+    71    1    3    2   74   73    1    3    2   76   75    1    3    2
+    78   77    1    3    2   80   79    1    3    2   82   81    1    3
+     2   84   83
+
+ EDI: SAVE MICROLIB INFO ON DIRECTORY 'REF-CASE0001'.
+
+
+
+
+     REGION      VOLUME       REGION      VOLUME       REGION      VOLUME       REGION      VOLUME       REGION      VOLUME  
+        1     3.34925E+01        2     7.08106E-01        3     5.27503E+00        4     4.70568E-01        5     0.00000E+00
+        6     0.00000E+00        7     1.31752E-01        8     1.31752E-01        9     1.31752E-01       10     1.31752E-01
+       11     1.31752E-01       12     1.31752E-01       13     1.31752E-01       14     1.31752E-01       15     1.31752E-01
+       16     1.31752E-01       17     1.31752E-01       18     1.31752E-01       19     1.31752E-01       20     1.31752E-01
+       21     2.63504E-01       22     2.63504E-01       23     2.63504E-01       24     2.63504E-01       25     2.63504E-01
+       26     2.63504E-01       27     2.63504E-01       28     2.63504E-01       29     2.63504E-01       30     2.63504E-01
+       31     2.63504E-01       32     2.63504E-01       33     2.63504E-01       34     2.63504E-01       35     1.31752E-01
+       36     1.31752E-01       37     2.63504E-01       38     2.63504E-01       39     2.63504E-01       40     2.63504E-01
+       41     2.63504E-01       42     2.63504E-01       43     2.63504E-01       44     2.63504E-01       45     2.63504E-01
+       46     2.63504E-01       47     2.63504E-01       48     2.63504E-01       49     2.63504E-01       50     2.63504E-01
+       51     2.63504E-01       52     2.63504E-01       53     2.63504E-01       54     2.63504E-01       55     2.63504E-01
+       56     2.63504E-01       57     1.31752E-01       58     1.31752E-01       59     2.63504E-01       60     2.63504E-01
+       61     2.63504E-01       62     2.63504E-01       63     2.63504E-01       64     2.63504E-01       65     2.63504E-01
+       66     2.63504E-01       67     2.63504E-01       68     2.63504E-01       69     2.63504E-01       70     2.63504E-01
+       71     2.63504E-01       72     2.63504E-01       73     1.31752E-01       74     1.31752E-01       75     2.63504E-01
+       76     2.63504E-01       77     2.63504E-01       78     2.63504E-01       79     1.31752E-01       80     1.31752E-01
+       81     2.63504E-01       82     2.63504E-01       83     1.31752E-01       84     1.31752E-01
+
+ E N E R G Y   L I M I T S   (EV)
+  1.0000E+07 >    1 >   1.1000E-04
+
+ F L U X E S   A N D    R E A C T I O N    R A T E S
+ ---------------------------------------------------
+
+ G R O U P   :   1
+ REGION   AVERAGE     INTEGRATED     COLLISION    ABSORPTION    NU*FISSION    PRODUCTION        SCATTERING RATES
+           FLUX          FLUX          RATE          RATE          RATE          RATE      WITHIN GROUP  OUT OF GROUP
+    1   7.80653E-01   2.61460E+01   2.29593E+01   4.97263E-02   0.00000E+00   0.00000E+00   2.29096E+01   0.00000E+00
+    2   7.78622E-01   5.51347E-01   2.53151E-05   1.50635E-12   0.00000E+00   0.00000E+00   2.53151E-05   0.00000E+00
+    3   7.78255E-01   4.10532E+00   1.27208E+00   9.61269E-03   0.00000E+00   0.00000E+00   1.26247E+00   0.00000E+00
+    4   7.86445E-01   3.70076E-01   1.14629E-01   9.20404E-04   0.00000E+00   0.00000E+00   1.13709E-01   0.00000E+00
+    7   7.76938E-01   1.02363E-01   4.73589E-02   6.92246E-03   1.03135E-02   1.03135E-02   4.04364E-02   0.00000E+00
+    8   7.83885E-01   1.03278E-01   4.94307E-02   7.90578E-03   1.07985E-02   1.07985E-02   4.15249E-02   0.00000E+00
+    9   7.77467E-01   1.02433E-01   4.73805E-02   6.92356E-03   1.03145E-02   1.03145E-02   4.04570E-02   0.00000E+00
+   10   7.84292E-01   1.03332E-01   4.94459E-02   7.90511E-03   1.07970E-02   1.07970E-02   4.15407E-02   0.00000E+00
+   11   7.76754E-01   1.02339E-01   4.73264E-02   6.89926E-03   1.02684E-02   1.02684E-02   4.04271E-02   0.00000E+00
+   12   7.83205E-01   1.03189E-01   4.93877E-02   7.88721E-03   1.07577E-02   1.07577E-02   4.15005E-02   0.00000E+00
+   13   7.75825E-01   1.02216E-01   4.72565E-02   6.86684E-03   1.02089E-02   1.02089E-02   4.03896E-02   0.00000E+00
+   14   7.82985E-01   1.03160E-01   4.93341E-02   7.84821E-03   1.06893E-02   1.06893E-02   4.14859E-02   0.00000E+00
+   15   7.72615E-01   1.01793E-01   4.69370E-02   6.71077E-03   9.92688E-03   9.92688E-03   4.02262E-02   0.00000E+00
+   16   7.79581E-01   1.02711E-01   4.89982E-02   7.68435E-03   1.03944E-02   1.03944E-02   4.13138E-02   0.00000E+00
+   17   7.70767E-01   1.01550E-01   4.65201E-02   6.46521E-03   9.53345E-03   9.53345E-03   4.00549E-02   0.00000E+00
+   18   7.76720E-01   1.02334E-01   4.84123E-02   7.36569E-03   9.97729E-03   9.97729E-03   4.10465E-02   0.00000E+00
+   19   7.73270E-01   1.01880E-01   4.70118E-02   6.78837E-03   1.00922E-02   1.00922E-02   4.02234E-02   0.00000E+00
+   20   7.80249E-01   1.02799E-01   4.90002E-02   7.72678E-03   1.05602E-02   1.05602E-02   4.12734E-02   0.00000E+00
+   21   7.72304E-01   2.03505E-01   9.39389E-02   1.35630E-02   2.01602E-02   2.01602E-02   8.03758E-02   0.00000E+00
+   22   7.79451E-01   2.05388E-01   9.79373E-02   1.54482E-02   2.11118E-02   2.11118E-02   8.24890E-02   0.00000E+00
+   23   7.75910E-01   2.04455E-01   9.46243E-02   1.38264E-02   2.05887E-02   2.05887E-02   8.07978E-02   0.00000E+00
+   24   7.83078E-01   2.06344E-01   9.87919E-02   1.57986E-02   2.15658E-02   2.15658E-02   8.29933E-02   0.00000E+00
+   25   7.71550E-01   2.03306E-01   9.38382E-02   1.35237E-02   2.00850E-02   2.00850E-02   8.03145E-02   0.00000E+00
+   26   7.78912E-01   2.05246E-01   9.78581E-02   1.54118E-02   2.10384E-02   2.10384E-02   8.24462E-02   0.00000E+00
+   27   7.73010E-01   2.03691E-01   9.38822E-02   1.34681E-02   1.99855E-02   1.99855E-02   8.04140E-02   0.00000E+00
+   28   7.79464E-01   2.05392E-01   9.78322E-02   1.53528E-02   2.09310E-02   2.09310E-02   8.24793E-02   0.00000E+00
+   29   7.73782E-01   2.03894E-01   9.42310E-02   1.36294E-02   2.02251E-02   2.02251E-02   8.06016E-02   0.00000E+00
+   30   7.80362E-01   2.05628E-01   9.83501E-02   1.55933E-02   2.11820E-02   2.11820E-02   8.27567E-02   0.00000E+00
+   31   7.67827E-01   2.02325E-01   9.31243E-02   1.31706E-02   1.94515E-02   1.94515E-02   7.99537E-02   0.00000E+00
+   32   7.75748E-01   2.04412E-01   9.71345E-02   1.50225E-02   2.03672E-02   2.03672E-02   8.21119E-02   0.00000E+00
+   33   7.66727E-01   2.02035E-01   9.26869E-02   1.28925E-02   1.89832E-02   1.89832E-02   7.97944E-02   0.00000E+00
+   34   7.73842E-01   2.03910E-01   9.65757E-02   1.47045E-02   1.98707E-02   1.98707E-02   8.18711E-02   0.00000E+00
+   35   7.73283E-01   1.01881E-01   4.70068E-02   6.78271E-03   1.00840E-02   1.00840E-02   4.02240E-02   0.00000E+00
+   36   7.79881E-01   1.02751E-01   4.89850E-02   7.72437E-03   1.05568E-02   1.05568E-02   4.12606E-02   0.00000E+00
+   37   7.77542E-01   2.04885E-01   9.47670E-02   1.38452E-02   2.06228E-02   2.06228E-02   8.09218E-02   0.00000E+00
+   38   7.84033E-01   2.06596E-01   9.88844E-02   1.58157E-02   2.15952E-02   2.15952E-02   8.30687E-02   0.00000E+00
+   39   7.71408E-01   2.03269E-01   9.38664E-02   1.35479E-02   2.01259E-02   2.01259E-02   8.03184E-02   0.00000E+00
+   40   7.78699E-01   2.05190E-01   9.78777E-02   1.54342E-02   2.10757E-02   2.10757E-02   8.24434E-02   0.00000E+00
+   41   7.73318E-01   2.03772E-01   9.39478E-02   1.34995E-02   2.00400E-02   2.00400E-02   8.04483E-02   0.00000E+00
+   42   7.79729E-01   2.05461E-01   9.78904E-02   1.53804E-02   2.09787E-02   2.09787E-02   8.25100E-02   0.00000E+00
+   43   7.73603E-01   2.03847E-01   9.42349E-02   1.36420E-02   2.02429E-02   2.02429E-02   8.05929E-02   0.00000E+00
+   44   7.80768E-01   2.05735E-01   9.83924E-02   1.56034E-02   2.11985E-02   2.11984E-02   8.27889E-02   0.00000E+00
+   45   7.67322E-01   2.02192E-01   9.30914E-02   1.31685E-02   1.94445E-02   1.94445E-02   7.99229E-02   0.00000E+00
+   46   7.74707E-01   2.04138E-01   9.70647E-02   1.50207E-02   2.03539E-02   2.03539E-02   8.20440E-02   0.00000E+00
+   47   7.68523E-01   2.02509E-01   9.28071E-02   1.28847E-02   1.89715E-02   1.89715E-02   7.99224E-02   0.00000E+00
+   48   7.74603E-01   2.04111E-01   9.66139E-02   1.46909E-02   1.98481E-02   1.98481E-02   8.19228E-02   0.00000E+00
+   49   7.75710E-01   2.04402E-01   9.47034E-02   1.38883E-02   2.06824E-02   2.06824E-02   8.08151E-02   0.00000E+00
+   50   7.82872E-01   2.06290E-01   9.88824E-02   1.58660E-02   2.16525E-02   2.16525E-02   8.30164E-02   0.00000E+00
+   51   7.77856E-01   2.04968E-01   9.48186E-02   1.38502E-02   2.06221E-02   2.06221E-02   8.09683E-02   0.00000E+00
+   52   7.84215E-01   2.06644E-01   9.89392E-02   1.58268E-02   2.16011E-02   2.16011E-02   8.31123E-02   0.00000E+00
+   53   7.71667E-01   2.03337E-01   9.37803E-02   1.33937E-02   1.98012E-02   1.98012E-02   8.03866E-02   0.00000E+00
+   54   7.78381E-01   2.05106E-01   9.78947E-02   1.53448E-02   2.07345E-02   2.07345E-02   8.25498E-02   0.00000E+00
+   55   7.69349E-01   2.02726E-01   9.28963E-02   1.28920E-02   1.89892E-02   1.89892E-02   8.00043E-02   0.00000E+00
+   56   7.76000E-01   2.04479E-01   9.67289E-02   1.46909E-02   1.98734E-02   1.98734E-02   8.20380E-02   0.00000E+00
+   57   7.72644E-01   1.01797E-01   4.71021E-02   6.86647E-03   1.02123E-02   1.02123E-02   4.02356E-02   0.00000E+00
+   58   7.80482E-01   1.02830E-01   4.91593E-02   7.82870E-03   1.06990E-02   1.06990E-02   4.13306E-02   0.00000E+00
+   59   7.72150E-01   2.03464E-01   9.44666E-02   1.38964E-02   2.06546E-02   2.06546E-02   8.05702E-02   0.00000E+00
+   60   7.79628E-01   2.05435E-01   9.87433E-02   1.59167E-02   2.16387E-02   2.16387E-02   8.28265E-02   0.00000E+00
+   61   7.71690E-01   2.03343E-01   9.41734E-02   1.36913E-02   2.02973E-02   2.02973E-02   8.04821E-02   0.00000E+00
+   62   7.78946E-01   2.05255E-01   9.83880E-02   1.56811E-02   2.12538E-02   2.12538E-02   8.27068E-02   0.00000E+00
+   63   7.68824E-01   2.02588E-01   9.31031E-02   1.30903E-02   1.93037E-02   1.93037E-02   8.00128E-02   0.00000E+00
+   64   7.75885E-01   2.04448E-01   9.70384E-02   1.49304E-02   2.01961E-02   2.01961E-02   8.21079E-02   0.00000E+00
+   65   7.64792E-01   2.01526E-01   9.24122E-02   1.27786E-02   1.87705E-02   1.87705E-02   7.96335E-02   0.00000E+00
+   66   7.71956E-01   2.03413E-01   9.62837E-02   1.45756E-02   1.96372E-02   1.96372E-02   8.17080E-02   0.00000E+00
+   67   7.72587E-01   2.03580E-01   9.39601E-02   1.34735E-02   1.99352E-02   1.99352E-02   8.04866E-02   0.00000E+00
+   68   7.79532E-01   2.05410E-01   9.80956E-02   1.54271E-02   2.08743E-02   2.08743E-02   8.26685E-02   0.00000E+00
+   69   7.64363E-01   2.01412E-01   9.25022E-02   1.28580E-02   1.89038E-02   1.89038E-02   7.96441E-02   0.00000E+00
+   70   7.72065E-01   2.03442E-01   9.64340E-02   1.46702E-02   1.97962E-02   1.97962E-02   8.17637E-02   0.00000E+00
+   71   7.67364E-01   2.02203E-01   9.24386E-02   1.26456E-02   1.85457E-02   1.85457E-02   7.97929E-02   0.00000E+00
+   72   7.73015E-01   2.03692E-01   9.61812E-02   1.44270E-02   1.93922E-02   1.93922E-02   8.17541E-02   0.00000E+00
+   73   7.70183E-01   1.01473E-01   4.65287E-02   6.48212E-03   9.54630E-03   9.54629E-03   4.00466E-02   0.00000E+00
+   74   7.76296E-01   1.02278E-01   4.84533E-02   7.39640E-03   9.98976E-03   9.98976E-03   4.10569E-02   0.00000E+00
+   75   7.63800E-01   2.01264E-01   9.21887E-02   1.26455E-02   1.85258E-02   1.85258E-02   7.95432E-02   0.00000E+00
+   76   7.70870E-01   2.03127E-01   9.60550E-02   1.44429E-02   1.93910E-02   1.93910E-02   8.16120E-02   0.00000E+00
+   77   7.64860E-01   2.01543E-01   9.20798E-02   1.25055E-02   1.82877E-02   1.82877E-02   7.95743E-02   0.00000E+00
+   78   7.71710E-01   2.03348E-01   9.59026E-02   1.42831E-02   1.91338E-02   1.91338E-02   8.16195E-02   0.00000E+00
+   79   7.65415E-01   1.00845E-01   4.60426E-02   6.23998E-03   9.12171E-03   9.12171E-03   3.98026E-02   0.00000E+00
+   80   7.71713E-01   1.01675E-01   4.79336E-02   7.12677E-03   9.53972E-03   9.53972E-03   4.08068E-02   0.00000E+00
+   81   7.59953E-01   2.00250E-01   9.15744E-02   1.23836E-02   1.80604E-02   1.80604E-02   7.91908E-02   0.00000E+00
+   82   7.67332E-01   2.02195E-01   9.54316E-02   1.41561E-02   1.89004E-02   1.89004E-02   8.12754E-02   0.00000E+00
+   83   7.62672E-01   1.00483E-01   4.58536E-02   6.16679E-03   8.98781E-03   8.98781E-03   3.96868E-02   0.00000E+00
+   84   7.69417E-01   1.01372E-01   4.77604E-02   7.05372E-03   9.40781E-03   9.40781E-03   4.07066E-02   0.00000E+00
+
+ MERGED/CONDENSED SET OF X-S SAVED IN LCM DIRECTORY 'REF-CASE0001'.
+
+
+ EDIHFC: POWER DENSITY (W/cc) NORMALIZED TO 1 W TOTAL POWER 
+ REGION      VOLUME       FISSION
+    1   3.34925E+01   1.77628E+14
+    2   7.08106E-01   0.00000E+00
+    3   5.27503E+00   8.54193E+14
+    4   4.70568E-01   9.18299E+14
+    7   1.31752E-01   3.66377E+17
+    8   1.31752E-01   3.85215E+17
+    9   1.31752E-01   3.66405E+17
+   10   1.31752E-01   3.85158E+17
+   11   1.31752E-01   3.64778E+17
+   12   1.31752E-01   3.83785E+17
+   13   1.31752E-01   3.62677E+17
+   14   1.31752E-01   3.81353E+17
+   15   1.31752E-01   3.52671E+17
+   16   1.31752E-01   3.70889E+17
+   17   1.31752E-01   3.38618E+17
+   18   1.31752E-01   3.55867E+17
+   19   1.31752E-01   3.58509E+17
+   20   1.31752E-01   3.76665E+17
+   21   2.63504E-01   3.58095E+17
+   22   2.63504E-01   3.76522E+17
+   23   2.63504E-01   3.65714E+17
+   24   2.63504E-01   3.84678E+17
+   25   2.63504E-01   3.56768E+17
+   26   2.63504E-01   3.75228E+17
+   27   2.63504E-01   3.54978E+17
+   28   2.63504E-01   3.73310E+17
+   29   2.63504E-01   3.59272E+17
+   30   2.63504E-01   3.77892E+17
+   31   2.63504E-01   3.45533E+17
+   32   2.63504E-01   3.63296E+17
+   33   2.63504E-01   3.37190E+17
+   34   2.63504E-01   3.54433E+17
+   35   1.31752E-01   3.58218E+17
+   36   1.31752E-01   3.76549E+17
+   37   2.63504E-01   3.66297E+17
+   38   2.63504E-01   3.85189E+17
+   39   2.63504E-01   3.57505E+17
+   40   2.63504E-01   3.75901E+17
+   41   2.63504E-01   3.55946E+17
+   42   2.63504E-01   3.74158E+17
+   43   2.63504E-01   3.59594E+17
+   44   2.63504E-01   3.78179E+17
+   45   2.63504E-01   3.45420E+17
+   46   2.63504E-01   3.63085E+17
+   47   2.63504E-01   3.36953E+17
+   48   2.63504E-01   3.54017E+17
+   49   2.63504E-01   3.67399E+17
+   50   2.63504E-01   3.86252E+17
+   51   2.63504E-01   3.66288E+17
+   52   2.63504E-01   3.85305E+17
+   53   2.63504E-01   3.51752E+17
+   54   2.63504E-01   3.69949E+17
+   55   2.63504E-01   3.37260E+17
+   56   2.63504E-01   3.54437E+17
+   57   1.31752E-01   3.62827E+17
+   58   1.31752E-01   3.81667E+17
+   59   2.63504E-01   3.66980E+17
+   60   2.63504E-01   3.86120E+17
+   61   2.63504E-01   3.60616E+17
+   62   2.63504E-01   3.79248E+17
+   63   2.63504E-01   3.42888E+17
+   64   2.63504E-01   3.60252E+17
+   65   2.63504E-01   3.33435E+17
+   66   2.63504E-01   3.50303E+17
+   67   2.63504E-01   3.54132E+17
+   68   2.63504E-01   3.72428E+17
+   69   2.63504E-01   3.35826E+17
+   70   2.63504E-01   3.53145E+17
+   71   2.63504E-01   3.29387E+17
+   72   2.63504E-01   3.45912E+17
+   73   1.31752E-01   3.39105E+17
+   74   1.31752E-01   3.56374E+17
+   75   2.63504E-01   3.29099E+17
+   76   2.63504E-01   3.45943E+17
+   77   2.63504E-01   3.24828E+17
+   78   2.63504E-01   3.41325E+17
+   79   1.31752E-01   3.24027E+17
+   80   1.31752E-01   3.40356E+17
+   81   2.63504E-01   3.20855E+17
+   82   2.63504E-01   3.37236E+17
+   83   1.31752E-01   3.19300E+17
+   84   1.31752E-01   3.35691E+17
+ EDIDRV: EDITION DIRECTORY IS REF-CASE0001
+
+ EDITION-RELATED OPTIONS
+ -----------------------
+ NMERGE      84   (NUMBER OF MERGED REGIONS)
+ NGCOND       1   (NUMBER OF CONDENSED ENERGY GROUPS)
+ IFFAC        0   (=1: 4 FACTORS CALCULATION REQUESTED)
+ ILUPS        0   (=1: REMOVE UP-SCATTERING CONTRIBUTIONS)
+ NACTI        0   (NUMBER OF MIXTURES WITH ACTIVATION EDITS)
+ NSTATS       0   (TYPE OF STATISTIC CALCULATIONS)
+ IADF         0   (=0: NO ADF; =1: ALBS INFO; =2: BOUNDARY FLUX INFO; =3: DISCONTINUITY FACTORS; =4: MATRIX DISCONTINUITY FACTORS)
+ IEUR         0   (=1/2/3: SYBIL OR EXCELL MACRO-TRACKING/NXT MACRO-TRACKING/ELSE)
+ NBMICR       0   (=-1: PROCESS ALL ISOTOPES; >1: NUMBER OF ISOTOPES TO PROCESS)
+ IPRINT       2   (PRINT LEVEL)
+ NSAVES       2   (=0: NO COMPUTE/NO SAVE; =1: COMPUTE/NO SAVE; =2: COMPUTE/SAVE)
+ NW           0   (=0: FLUX WEIGHTING FOR P1 INFO; =1: CURRENT WEIGHTING FOR P1 INFO)
+ MAXPTS     213   (ALLOCATED STORAGE LENGTH FOR REGION-DEPENDENT ARRAYS)
+ IHF          1   (=1: H-FACTOR CALCULATION REQUESTED)
+ NDEL         6   (NUMBER OF DELAYED PRECURSOR GROUPS)
+ LGEO         0   (=0: MACRO-GEOMETRY NOT AVAILABLE; =1: IS AVAILABLE)
+ IADJ         0   (=0: DIRECT FLUX; =1: DIRECT-ADJOINT WEIGHTING)
+ ICURR        0   (=1: HETEROGENEOUS BN WEIGHTING; =2: TODOROVA OUTSCATTER WEIGHTING; =4: SPHERICAL HARMONICS WEIGHTING)
+ NOUT         0   (=0: OUTPUT ALL REACTIONS; >0: NUMBER OF OUTPUT REACTIONS)
+ IEDCUR       0   (=0/1: FLUX/FLUX AND CURRENT EDITION)
+ GOLVER       0   (=0/1: GOLFIER-VERGAIN FLAG OFF/ON)
+ IREB         0   (=0/1: MACROLIB REBUILDING OFF/ON)
+ INORM        0   (=0/1: WITHIN-GROUP SCATTERING NORMALIZATION OFF/ON)
+ IONEF        0   (=0/1: ONE-FISSILE ISOTOPE AVERAGING OFF/ON)
+->@END MODULE   : EDI:        
+-->>MODULE EDI:        : TIME SPENT=        0.104 MEMORY USAGE= 2.560E+02
+>|PWR_SPECTRUM  0.000000e+00                                                                                              |>0270
+->@BEGIN MODULE : EDI:        
+->@DESCRIPTION  : Editing module                                                          
+->@CREDITS      : A. Hebert, G. Marleau                                                   
+->@COPYRIGHTS   : ECOLE POLYTECHNIQUE DE MONTREAL  
+                  GNU LESSER GENERAL PUBLIC LICENSE
+
+
+ MERGING INDEX:
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1    1    1    1    1    1    1    1    1    1    1    1
+     1    1    1
+
+ EDI: SAVE MICROLIB INFO ON DIRECTORY 'REF-CASE0001'.
+
+
+
+
+     REGION      VOLUME       REGION      VOLUME       REGION      VOLUME       REGION      VOLUME       REGION      VOLUME  
+        1     5.73375E+01
+
+ E N E R G Y   L I M I T S   (EV)
+  1.0000E+07 >    1 >   6.2500E-01 >    2 >   1.1000E-04
+
+ F L U X E S   A N D    R E A C T I O N    R A T E S
+ ---------------------------------------------------
+
+ G R O U P   :   1
+ REGION   AVERAGE     INTEGRATED     COLLISION    ABSORPTION    NU*FISSION    PRODUCTION        SCATTERING RATES
+           FLUX          FLUX          RATE          RATE          RATE          RATE      WITHIN GROUP  OUT OF GROUP
+    1   6.40954E-01   3.67507E+01   2.02301E+01   3.58279E-01   2.48625E-01   1.32828E+00   1.92169E+01   6.54940E-01
+
+ G R O U P   :   2
+ REGION   AVERAGE     INTEGRATED     COLLISION    ABSORPTION    NU*FISSION    PRODUCTION        SCATTERING RATES
+           FLUX          FLUX          RATE          RATE          RATE          RATE      WITHIN GROUP  OUT OF GROUP
+    1   1.37518E-01   7.88497E+00   1.04209E+01   6.41718E-01   1.07965E+00   3.62666E-09   9.76599E+00   1.32211E-02
+
+ MERGED/CONDENSED SET OF X-S SAVED IN LCM DIRECTORY 'REF-CASE0001'.
+
+
+ EDIHFC: POWER DENSITY (W/cc) NORMALIZED TO 1 W TOTAL POWER 
+ REGION      VOLUME       FISSION
+    1   5.73375E+01   1.08856E+17
+ EDIDRV: EDITION DIRECTORY IS REF-CASE0001
+
+ EDITION-RELATED OPTIONS
+ -----------------------
+ NMERGE       1   (NUMBER OF MERGED REGIONS)
+ NGCOND       2   (NUMBER OF CONDENSED ENERGY GROUPS)
+ IFFAC        0   (=1: 4 FACTORS CALCULATION REQUESTED)
+ ILUPS        0   (=1: REMOVE UP-SCATTERING CONTRIBUTIONS)
+ NACTI        0   (NUMBER OF MIXTURES WITH ACTIVATION EDITS)
+ NSTATS       0   (TYPE OF STATISTIC CALCULATIONS)
+ IADF         0   (=0: NO ADF; =1: ALBS INFO; =2: BOUNDARY FLUX INFO; =3: DISCONTINUITY FACTORS; =4: MATRIX DISCONTINUITY FACTORS)
+ IEUR         0   (=1/2/3: SYBIL OR EXCELL MACRO-TRACKING/NXT MACRO-TRACKING/ELSE)
+ NBMICR       0   (=-1: PROCESS ALL ISOTOPES; >1: NUMBER OF ISOTOPES TO PROCESS)
+ IPRINT       2   (PRINT LEVEL)
+ NSAVES       2   (=0: NO COMPUTE/NO SAVE; =1: COMPUTE/NO SAVE; =2: COMPUTE/SAVE)
+ NW           0   (=0: FLUX WEIGHTING FOR P1 INFO; =1: CURRENT WEIGHTING FOR P1 INFO)
+ MAXPTS     213   (ALLOCATED STORAGE LENGTH FOR REGION-DEPENDENT ARRAYS)
+ IHF          1   (=1: H-FACTOR CALCULATION REQUESTED)
+ NDEL         6   (NUMBER OF DELAYED PRECURSOR GROUPS)
+ LGEO         0   (=0: MACRO-GEOMETRY NOT AVAILABLE; =1: IS AVAILABLE)
+ IADJ         0   (=0: DIRECT FLUX; =1: DIRECT-ADJOINT WEIGHTING)
+ ICURR        0   (=1: HETEROGENEOUS BN WEIGHTING; =2: TODOROVA OUTSCATTER WEIGHTING; =4: SPHERICAL HARMONICS WEIGHTING)
+ NOUT         0   (=0: OUTPUT ALL REACTIONS; >0: NUMBER OF OUTPUT REACTIONS)
+ IEDCUR       0   (=0/1: FLUX/FLUX AND CURRENT EDITION)
+ GOLVER       0   (=0/1: GOLFIER-VERGAIN FLAG OFF/ON)
+ IREB         0   (=0/1: MACROLIB REBUILDING OFF/ON)
+ INORM        0   (=0/1: WITHIN-GROUP SCATTERING NORMALIZATION OFF/ON)
+ IONEF        0   (=0/1: ONE-FISSILE ISOTOPE AVERAGING OFF/ON)
+->@END MODULE   : EDI:        
+-->>MODULE EDI:        : TIME SPENT=        0.127 MEMORY USAGE= 0.000E+00
+>|PWR_RUN_OK                                                                                                              |>0273
+cle2000_c: cpu time= 142.35 second
+Note: The following floating-point exceptions are signalling: IEEE_INVALID_FLAG IEEE_UNDERFLOW_FLAG IEEE_DENORMAL
+
+ normal end of execution for dragon 5  Version 5.1.0                                   
+ check for warning in listing
+ before assuming your run was successful

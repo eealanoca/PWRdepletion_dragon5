@@ -1,0 +1,194 @@
+\newcommand{\LatticeFigure}{%
+  \begin{tikzpicture}[
+    x=.40cm,y=.40cm,
+    fuel symbol/.style={fill=latticefuel,draw=latticefuel!80!black,line width=.28pt},
+    guide symbol/.style={fill=latticeguide,draw=latticeguide!45!black,line width=.65pt},
+    instrument symbol/.style={fill=latticeinstrument,draw=latticeinstrument!55!black,line width=.62pt}
+  ]
+    \definecolor{latticefuel}{HTML}{1D64CB}
+    \definecolor{latticeguide}{HTML}{FFB017}
+    \definecolor{latticeinstrument}{HTML}{B51B82}
+    \fill[latticefuel!9] (0,0)--(8.5,0)--(8.5,8.5)--cycle;
+    \draw[black!75,line width=.6pt] (-8.5,-8.5) rectangle (8.5,8.5);
+    \draw[latticefuel!80!black,dashed,line width=.55pt] (0,0)--(8.5,0)
+      (0,0)--(8.5,8.5);
+    \foreach \i in {-8,...,8}
+      \foreach \j in {-8,...,8} {
+        \pgfmathtruncatemacro{\a}{max(abs(\i),abs(\j))}
+        \pgfmathtruncatemacro{\b}{min(abs(\i),abs(\j))}
+        \pgfmathtruncatemacro{\isguide}{(\a==3 && (\b==0 || \b==3))
+          || (\a==5 && \b==5) || (\a==6 && (\b==0 || \b==3))}
+        \ifnum\a=0
+          \filldraw[instrument symbol] (0,.28)--(.28,0)--(0,-.28)--(-.28,0)--cycle;
+        \else
+          \ifnum\isguide=1
+            \filldraw[guide symbol] (\i,\j) circle[radius=2.75pt];
+          \else
+            \filldraw[fuel symbol] (\i,\j) circle[radius=2.05pt];
+          \fi
+        \fi
+      }
+    \filldraw[fuel symbol]
+      (-8.3,-9.6) circle[radius=2.05pt] node[right=4pt,font=\footnotesize,text=black] {Fuel pin};
+    \filldraw[guide symbol]
+      (-2.5,-9.6) circle[radius=2.75pt] node[right=4pt,font=\footnotesize,text=black] {Guide tube};
+    \begin{scope}[shift={(3.6,-9.6)}]
+      \filldraw[instrument symbol] (0,.28)--(.28,0)--(0,-.28)--(-.28,0)--cycle;
+      \node[right=4pt,font=\footnotesize] at (0,0) {Instrument tube};
+    \end{scope}
+  \end{tikzpicture}%
+}
+\newcommand{\MultiplicationFigure}{%
+  \begin{tikzpicture}
+  \begin{axis}[width=.92\linewidth,height=6.5cm,xlabel={Burnup (\(\burnunit\))},
+    ylabel={\(k_\infty\)},xmin=0,xmax=30.6,grid=major,grid style={black!11},
+    ymin=.94,ymax=1.35,tick label style={font=\small},
+    label style={font=\small},axis lines=left]
+    \addplot[amber,densely dotted,thick] coordinates {(15,.94) (15,1.35)};
+    \addplot[deepblue,very thick,mark=*,mark size=1.25pt] table[x=b,y=k] {\historydata};
+    \addplot[black!50,dashed,domain=0:30.6,samples=2] {1};
+  \end{axis}
+  \end{tikzpicture}%
+}
+\newcommand{\InventoryFigure}{%
+  \begin{tikzpicture}
+  \begin{axis}[width=.92\linewidth,height=6.1cm,xlabel={Burnup (\(\burnunit\))},
+    ylabel={Density (\(10^{-4}\,\mathrm{atom/(barn\,cm)}\))},
+    xmin=0,xmax=30.6,ymin=0,grid=major,grid style={black!11},
+    tick label style={font=\small},label style={font=\small},axis lines=left,
+    legend style={draw=none,fill=none,font=\small,at={(.94,.95)},anchor=north east}]
+    \addplot[deepblue,very thick,mark=*,mark size=1.15pt]
+      table[x=b,y expr=1e4*\thisrow{u}] {\historydata};
+    \addlegendentry{U-235}
+    \addplot[amber,thick,mark=square*,mark size=1.05pt]
+      table[x=b,y expr=1e4*\thisrow{pu}] {\historydata};
+    \addlegendentry{Pu-239}
+  \end{axis}
+  \end{tikzpicture}%
+}
+
+\tikzset{
+  guide open/.style={circle,draw=guidering,fill=white,inner sep=.75pt,line width=.4pt},
+  guide inserted/.style={circle,draw=guidering,fill=orange!65,inner sep=.75pt,line width=.4pt},
+  instrument/.style={rectangle,rotate=45,draw=deepblue,fill=white,inner sep=.7pt,line width=.4pt},
+  map extreme/.style={text=black,font=\tiny,inner sep=0pt,fill=white,fill opacity=.74,text opacity=1}
+}
+\newcommand{\GuidePath}{%
+  \foreach \i/\j in {0/3,0/6,0/-3,0/-6,3/0,6/0,-3/0,-6/0,
+    3/3,3/-3,-3/3,-3/-3,5/5,5/-5,-5/5,-5/-5,
+    6/3,6/-3,-6/3,-6/-3,3/6,3/-6,-3/6,-3/-6} {
+    \node[\guideformat] at (\i,\j) {};
+  }%
+  \node[instrument] at (0,0) {};%
+}
+\newcommand{\PlanView}[1]{%
+  \begin{tikzpicture}[x=.208cm,y=.208cm,font=\scriptsize,baseline=(current bounding box.center)]
+    \path[use as bounding box] (-10,-10) rectangle (9,9.1);
+    \fill[black!7] (-8.5,-8.5) rectangle (8.5,8.5);
+    \def\PinValue##1##2##3##4{%
+      \fill[##3] (##1-.5,##2-.5) rectangle (##1+.5,##2+.5);%
+    }
+    \csname data#1\endcsname
+    \foreach \n in {-7.5,-6.5,...,7.5} {
+      \draw[white,opacity=.55,line width=.13pt] (\n,-8.5)--(\n,8.5)
+                                                  (-8.5,\n)--(8.5,\n);
+    }
+    \draw[black!75,line width=.45pt] (-8.5,-8.5) rectangle (8.5,8.5);
+    \foreach \n in {-8,-4,0,4,8} {
+      \node[below] at (\n,-8.5) {\(\n\)};
+      \node[left] at (-8.5,\n) {\(\n\)};
+    }
+    \node[below] at (0,-9.6) {\(i\)};
+    \node[left] at (-10,0) {\(j\)};
+    \GuidePath
+    \csname markers#1\endcsname
+  \end{tikzpicture}%
+}
+\newcommand{\PinBar}[4]{%
+  \begingroup
+    \ifdim#4pt<\barbase pt
+      \def\barbottom{#4}\let\bartop\barbase
+    \else
+      \let\barbottom\barbase\def\bartop{#4}%
+    \fi
+    \filldraw[fill=#3!78!black,fill opacity=.84,draw=#3!55!black,draw opacity=.88,line width=.13pt]
+      ({#1-.42},{#2-.42},\barbottom)--({#1+.42},{#2-.42},\barbottom)--
+      ({#1+.42},{#2-.42},\bartop)--({#1-.42},{#2-.42},\bartop)--cycle;
+    \filldraw[fill=#3!63!black,fill opacity=.84,draw=#3!55!black,draw opacity=.88,line width=.13pt]
+      ({#1+.42},{#2-.42},\barbottom)--({#1+.42},{#2+.42},\barbottom)--
+      ({#1+.42},{#2+.42},\bartop)--({#1+.42},{#2-.42},\bartop)--cycle;
+    \filldraw[fill=#3,fill opacity=.91,draw=#3!64!black,draw opacity=.88,line width=.13pt]
+      ({#1-.42},{#2-.42},\bartop)--({#1+.42},{#2-.42},\bartop)--
+      ({#1+.42},{#2+.42},\bartop)--({#1-.42},{#2+.42},\bartop)--cycle;
+  \endgroup
+}
+% In the three signed panels, zero is at the midpoint of the scaled height.
+\newcommand{\signedplotTMChange}{}
+\newcommand{\signedplotTFChange}{}
+\newcommand{\signedplotRChange}{}
+\newcommand{\PerspectiveView}[1]{%
+  \begin{tikzpicture}[x={(.130cm,-.050cm)},y={(.110cm,.059cm)},
+    z={(0cm,1.16cm)},font=\scriptsize,baseline=(current bounding box.center)]
+    \path[use as bounding box] (-8.5,-8.5,0) -- (8.5,-8.5,0)
+      -- (8.5,8.5,0) -- (-8.5,8.5,1.27) -- (-8.5,-8.5,1.27) -- cycle;
+    \filldraw[fill=deepblue!5,draw=black!55,line width=.4pt]
+      (-8.5,-8.5) -- (8.5,-8.5) -- (8.5,8.5) -- (-8.5,8.5) -- cycle;
+    \foreach \n in {-8,-4,0,4,8} {
+      \draw[black!20,line width=.2pt] (\n,-8.5)--(\n,8.5)
+                                           (-8.5,\n)--(8.5,\n);
+    }
+    \GuidePath
+    \ifcsname signedplot#1\endcsname
+      \def\barbase{.5}%
+      \draw[black!36,dashed,line width=.35pt]
+        (-8.5,-8.5,.5)--(8.5,-8.5,.5)--(8.5,8.5,.5)--
+        (-8.5,8.5,.5)--cycle;
+    \else
+      \def\barbase{0}%
+    \fi
+    \let\PinValue\PinBar
+    \csname data#1\endcsname
+    \draw[black!65,line width=.45pt] (8.8,8.8,0)--(8.8,8.8,1);
+    \csname axis#1\endcsname
+    \node[below] at (1,-8.5,0) {\(i\)};
+    \node[below] at (8.5,2,0) {\(j\)};
+  \end{tikzpicture}%
+}
+\newcommand{\MapColorScale}[1]{%
+  \begin{tikzpicture}[x=.17cm,y=2.3cm,font=\scriptsize,baseline=(current bounding box.center)]
+    \csname palette#1\endcsname
+    \draw[black!75,line width=.3pt] (0,0) rectangle (1,1);
+    \csname ticks#1\endcsname
+  \end{tikzpicture}%
+}
+\newcommand{\MapRow}[4]{%
+  \par\noindent\textbf{#2}\hfill{\small #3}\par\vspace{2pt}
+  \begingroup\def\guideformat{#4}%
+  \noindent\begin{tabular}{@{}p{.32\linewidth}p{.40\linewidth}p{.21\linewidth}@{}}
+    \PerspectiveView{#1} &
+    \mbox{\PlanView{#1}\hspace{.45em}\MapColorScale{#1}} &
+    \begin{minipage}[c]{\linewidth}
+      \raggedright\small\csname extrema#1\endcsname
+    \end{minipage}
+  \end{tabular}\par
+  \endgroup\vspace{3pt}
+}
+\newcommand{\MapLegend}{%
+  \begin{tikzpicture}[baseline=-.35ex]\node[guide open] {};\end{tikzpicture}
+  Water-filled guide tube\quad
+  \begin{tikzpicture}[baseline=-.35ex]\node[guide inserted] {};\end{tikzpicture}
+  Guide tube with absorber\quad
+  \begin{tikzpicture}[baseline=-.35ex]\node[instrument] {};\end{tikzpicture}
+  Instrument tube\par
+  \(\blacktriangle\) Maximum\quad \(\triangledown\) Minimum\quad
+  Representative pins are labeled. Counts include all tied fuel pins.
+}
+\newcommand{\MapPlate}[1]{%
+  \centering
+  \noindent\begin{tabular}{@{}p{.32\linewidth}p{.40\linewidth}p{.21\linewidth}@{}}
+    \textbf{3D pin field} & \textbf{Assembly plan and scale} & \textbf{Pin extrema}
+  \end{tabular}\par
+  \smallskip\hrule\smallskip
+  #1
+  {\centering\footnotesize\MapLegend\par}
+}

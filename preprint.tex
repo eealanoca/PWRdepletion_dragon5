@@ -1,0 +1,588 @@
+\documentclass[preprint,12pt,a4paper,numbers,nopreprintline]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage{pgfplots,pgfplotstable}
+\usepackage{listings}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.18}
+\raggedbottom
+\newcommand{\kinf}{k_\infty}
+\newcommand{\burnunit}{\ensuremath{\mathrm{GWd/t_{HM}}}}
+\newcommand{\nunit}{\ensuremath{\mathrm{atom/(barn\,cm)}}}
+\newcommand{\iso}[2]{\ensuremath{{}^{#1}\mathrm{#2}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\deck}[1]{\nolinkurl{#1}}
+\definecolor{deepblue}{HTML}{0B607A}
+\definecolor{amber}{HTML}{A34C25}
+\definecolor{guidering}{HTML}{AD5700}
+\hypersetup{pdftitle={Irradiation of a 17 x 17 PWR fuel assembly with DRAGON5},
+  pdfauthor={Elmer E. Alanoca C.},
+  pdfsubject={Infinite multiplication, reactivity coefficients, and transverse pin power}}
+\input{results.tex}
+\input{figures.tex}
+
+\begin{document}
+\begin{frontmatter}
+\title{Irradiation of a \(17\times17\) PWR fuel assembly with DRAGON5:
+infinite multiplication, reactivity coefficients, and transverse pin power}
+
+\author[umsa]{Elmer E. Alanoca C.}
+\ead{eealanoca1@umsa.edu}
+\affiliation[umsa]{organization={Universidad Mayor de San Andr\'es},
+  city={La Paz}, country={Bolivia}}
+
+\begin{abstract}
+A reflective \(17\times17\) pressurized water reactor lattice with
+\(3\,\%\) enriched uranium dioxide was analyzed using DRAGON5 5.1.0
+and the 99-group ENDF/B-VIII.1 APOLIB library. Transport and depletion
+were coupled at constant specific power from fresh fuel to
+\(30\,\burnunit\). The infinite multiplication factor decreased from
+\(\KFresh\) to \(\KEnd\). At \(15\,\burnunit\), the moderator and fuel
+temperature coefficients were \(\AlphaM\) and \(\AlphaF\ \mathrm{pcm/K}\),
+respectively. Inserting boron-bearing absorbers in the 24 guide tubes
+changed reactivity by \(\RodWorth\ \mathrm{pcm}\). An inventory balance
+estimated \(\UFission\,\%\) and \(\PuFission\,\%\) of the combined
+initial U-235 and U-238 population as cumulative U-235 and Pu-239
+fissions, respectively. Power maps resolve transverse redistribution
+by pin. Three-dimensional views and plan-view maps locate the
+extrema and the largest differences between adjacent fuel pins.
+\end{abstract}
+\begin{keyword}
+DRAGON5 \sep PWR lattice \sep depletion \sep Doppler feedback
+\sep reactivity worth \sep pin power
+\end{keyword}
+\end{frontmatter}
+\thispagestyle{plain}
+
+\section{Introduction}
+
+The neutron balance of a light-water fuel assembly changes as fuel
+is consumed, new fissile nuclides are formed, and neutron-absorbing
+fission products accumulate. Changes in water density and fuel
+temperature also alter the spectrum and resonance absorption
+\cite{hebert}. This study quantifies these effects for a
+\(17\times17\) PWR lattice with uranium dioxide fuel.
+The analysis covers the fresh multiplication factor, a nominal
+irradiation history, three perturbations from a common depleted
+composition, and a balance of accumulated actinide fissions.
+
+\section{Lattice model and numerical method}
+
+\subsection{Geometry, materials, and operating conditions}
+
+The square lattice contains 264 fuel rods, 24 guide tubes, and one
+central instrument tube (Fig.~\ref{fig:lattice}). The fuel rods contain two equal-area
+uranium dioxide rings separated from the Zircaloy-2 cladding by a
+low-density helium gap. The two fuel rings have distinct depletion
+mixtures. The guide and instrument tubes contain water in the
+reference configuration. In the inserted configuration, all 24
+guide tubes contain a boron-bearing annulus between
+0.250 and \(0.325\ \mathrm{cm}\). Its surrounding concentric layers
+are described in Appendix~\ref{app:inputs}. The central instrument
+tube remains water-filled.
+
+\begin{figure}[tbp]
+  \centering
+  \LatticeFigure
+  \caption{Transverse assembly geometry. The shaded triangle denotes
+  the modeled octant. The full \(17\times17\) lattice is reconstructed
+  by reflection across the coordinate axes and diagonals.}
+  \label{fig:lattice}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Nominal geometry, material, and operating parameters.}
+  \label{tab:model}
+  \begin{tabularx}{\linewidth}{@{}Xrl@{}}
+    \toprule
+    Parameter & Value & Unit \\
+    \midrule
+    Lattice pitch & 1.25984 & cm \\
+    Assembly width & 21.41728 & cm \\
+    Fuel pellet radius & 0.409575 & cm \\
+    Cladding inner and outer radii & 0.417830 / 0.474830 & cm \\
+    Empty guide tube inner and outer radii & 0.571500 / 0.612000 & cm \\
+    Uranium dioxide density & 10.395 & \(\mathrm{g/cm^3}\) \\
+    U-235 enrichment in uranium & 3.000 & mass \(\%\) \\
+    Fuel, water, and fuel-cladding temperatures & 1100 / 570 / 620 & K \\
+    Water pressure & 15.5 & MPa \\
+    Nominal / heated water density & 0.73291192 / 0.71187214 & \(\mathrm{g/cm^3}\) \\
+    Soluble boron and void fraction & 0 / 0 & ppm / dimensionless \\
+    Volumetric thermal power & 104.307 & \(\mathrm{W/cm^3}\) \\
+    Heavy-metal-specific power & \SpecificPower & \(\mathrm{MW/t_{HM}}\) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The dimensions in Table~\ref{tab:model} were held fixed in all
+transport solutions. With lattice pitch \(d\), pellet radius \(R_f\),
+and \(n_f=264\) fuel rods, the geometric quantities entering the mass
+and specific-power calculations are
+\begin{align}
+ L&=17 d = 21.41728\ \mathrm{cm},\\
+ A_f&=n_f\pi R_f^2 = 139.12997\ \mathrm{cm^2},\\
+ r_{\mathrm{split}}&=\frac{R_f}{\sqrt{2}}
+              =0.28961326\ \mathrm{cm}.
+ \label{eq:geometry}
+\end{align}
+The split radius gives each ring the same cross-sectional area.
+The fuel consists of uranium isotopes with mass fractions \(w_i\)
+within the uranium component. Since two oxygen atoms accompany each
+uranium atom, the uranium mass fraction in the oxide is
+\begin{equation}
+ w_{\rm U} =
+ \left(1+2M_{\rm O}\sum_{i\in \mathrm{U}}\frac{w_i}{M_i}\right)^{-1}
+ = 0.88149646 .
+ \label{eq:ufraction}
+\end{equation}
+For a fuel density \(\rho_f\), uranium mass fraction
+\(w_{\rm U}\) in the oxide, uranium isotopic mass fraction \(w_i\),
+and molar mass \(M_i\), the input number density is
+\begin{equation}
+ N_i=10^{-24}N_A\,\rho_f w_{\rm U}\frac{w_i}{M_i}
+ \quad [\mathrm{atom/(barn\,cm)}].
+ \label{eq:nd}
+\end{equation}
+This gives \(N_{\rm U235}=7.043170235\times10^{-4}\,\nunit\)
+and \(N_{\rm U238}=2.247970514\times10^{-2}\,\nunit\) in the input.
+The oxygen density is \(N_{\rm O}=2\sum_{i\in\mathrm{U}}N_i\).
+
+The water density was evaluated with the IAPWS-IF97 Region 1
+dimensionless Gibbs function \(\gamma(\pi,\tau)\), with
+\(\pi=P/(16.53\,\mathrm{MPa})\) and \(\tau=1386\,\mathrm K/T\).
+The specific volume \(v\) and the associated atom densities follow
+from the pressure derivative~\cite{iapws},
+\begin{align}
+ v &= \frac{R_w T}{P}\,\pi\frac{\partial\gamma}{\partial\pi},
+ \qquad \rho_w=v^{-1},\\
+ N_{\rm O,w} &= 10^{-24}N_A\frac{\rho_w}{M_{\mathrm{H_2O}}},
+ \qquad N_{\rm H,w}=2N_{\rm O,w}.
+ \label{eq:water}
+\end{align}
+In the number-density calculation, \(\rho_w\) is expressed in
+\(\mathrm{g/cm^3}\) and \(M_{\mathrm{H_2O}}\) in \(\mathrm{g/mol}\).
+The nominal hydrogen density is \(4.899950208\times10^{-2}\,\nunit\).
+The model uses the library scattering law for hydrogen bound in water.
+
+\subsection{Nuclear data and resonance self-shielding}
+
+DRAGON5 version 5.1.0 was coupled to the installed
+\deck{draglibendfb8r1Apolib99_v5p1.gz} library. This is the
+99-group APOLIB-format DRAGLIB processed from ENDF/B-VIII.1
+\cite{libraries,endf}. The input names the decompressed library
+\texttt{DRGLIB} for both microscopic cross sections and the
+depletion chain. The same library is used in all cases. The
+\texttt{LIB:} module assigns the mixture compositions and
+temperatures. \texttt{SYBILT:} supplies the collision-probability
+tracking used by the subgroup self-shielding module \texttt{USS:}.
+Resonance absorption depresses the flux where the microscopic cross
+section is large. The effective cross section in a group retains
+the spectrum-weighted rate,
+\begin{equation}
+ \sigma^{\rm eff}_{x,i,g}
+   =\frac{\int_{E\in g}\sigma_{x,i}(E)\phi_i(E)\,\dd E}
+          {\int_{E\in g}\phi_i(E)\,\dd E}.
+ \label{eq:selfshield}
+\end{equation}
+Here \(\phi_i(E)\) denotes the spectrum in the region containing
+nuclide \(i\). The subgroup treatment approximates the within-group
+dependence associated with a range of resonance cross-section levels.
+The temperature and material composition enter this calculation
+through the library data and the region spectrum~\cite{dragonmanual}.
+
+\subsection{Multigroup transport and eigenvalue}
+
+For group \(g\), a steady-state angular balance has the form
+\begin{align}
+ \boldsymbol{\Omega}\cdot\nabla\psi_g+\Sigma_{t,g}\psi_g
+ &= Q_{s,g}+\frac{\chi_g}{4\pi\kinf}
+    \sum_{g'}\nu_{g'}\Sigma_{f,g'}\phi_{g'} .
+ \label{eq:transport}
+\end{align}
+Here \(\psi_g\) and \(\phi_g\) are the angular and scalar flux,
+\(Q_{s,g}\) is the scattering source, and \(\chi_g\) is the
+normalized fission spectrum. The angular integration, scattering
+source, and mixture cross sections are
+\begin{align}
+ \phi_g(\mathbf r)&=\int_{4\pi}\psi_g(\mathbf r,\boldsymbol\Omega)\,\dd\Omega,\\
+ Q_{s,g}(\mathbf r,\boldsymbol\Omega)
+ &=\sum_{g'}\int_{4\pi}\Sigma_{s,g'\rightarrow g}
+   (\mathbf r,\boldsymbol\Omega'\rightarrow\boldsymbol\Omega)
+   \psi_{g'}(\mathbf r,\boldsymbol\Omega')\,\dd\Omega',\\
+ \Sigma_{x,g}(\mathbf r)&=\sum_i N_i(\mathbf r)\sigma_{x,i,g}.
+ \label{eq:xs}
+\end{align}
+Number densities in \(\nunit\) and cross sections in barns give
+\(\Sigma_{x,g}\) in \(\mathrm{cm^{-1}}\).
+
+The \texttt{ASM:} and \texttt{FLU:} modules build and solve the
+multigroup problem. Along a characteristic, the directional
+derivative becomes \(\dd\psi_g/\dd s\). On a segment where the
+total cross section and angular source \(Q_g\) are constant,
+multiplying by the integrating factor \(e^{\Sigma_{t,g}s}\) gives
+\begin{equation}
+ \frac{\dd}{\dd s}\left(e^{\Sigma_{t,g}s}\psi_g(s)\right)
+   = e^{\Sigma_{t,g}s}Q_g .
+ \label{eq:factor}
+\end{equation}
+Integration over a segment of length \(\ell\) yields
+\begin{equation}
+ \psi_g(\ell)=\psi_g(0)e^{-\Sigma_{t,g}\ell}
+       +\frac{Q_g}{\Sigma_{t,g}}\left(1-e^{-\Sigma_{t,g}\ell}\right).
+ \label{eq:moc}
+\end{equation}
+The first term describes transmission of the entering angular flux.
+The second term adds neutrons produced along the segment. The outgoing
+flux becomes the incoming value on the next segment. \texttt{GEO:}
+specifies the assembly
+octant. \texttt{G2S:}, \texttt{SALT:}, and \texttt{MCCGT:} prepare
+the surface geometry and cylindrical tracks used by the
+characteristics solver. The tracking input requests eight
+azimuthal angles, a line density of \(20\ \mathrm{cm^{-1}}\),
+and batches of 100 tracks. Reflection and symmetry close the
+transverse domain and the reported buckling is zero. In a specular
+reflection with outward normal \(\mathbf n\), an incident direction
+\(\boldsymbol\Omega\) is reflected as
+\begin{equation}
+ \boldsymbol\Omega_{\rm refl}
+  =\boldsymbol\Omega-2(\boldsymbol\Omega\cdot\mathbf n)\mathbf n,
+ \qquad
+ \int_{4\pi}(\boldsymbol\Omega\cdot\mathbf n)\psi_g\,\dd\Omega=0 .
+ \label{eq:reflection}
+\end{equation}
+The outgoing and incoming directional contributions therefore cancel
+in the surface balance. The \texttt{K-EFFECTIVE} record represents
+\(\kinf\) of the repeated lattice.
+
+\subsection{Depletion and independent perturbations}
+
+The isotope densities obey coupled production and loss equations
+of the form
+\begin{equation}
+ \frac{\dd N_i}{\dd t}
+  =\sum_{j\ne i}\left(\lambda_{j\rightarrow i}
+        +\sum_g\sigma_{j\rightarrow i,g}\phi_g\right)N_j
+   -\left(\lambda_i+\sum_g\sigma_{i,g}^{\rm dest}\phi_g\right)N_i .
+ \label{eq:depletion}
+\end{equation}
+For microscopic reaction \(x\), the group sum
+\begin{equation}
+ r_{x,i}(t)=\sum_g\sigma_{x,i,g}\phi_g(t),\qquad
+ R_{x,i}(t)=N_i(t)r_{x,i}(t)
+ \label{eq:isotope-rate}
+\end{equation}
+is the reaction probability per atom and per unit time, and
+\(R_{x,i}\) is the volumetric reaction rate. The transport solution
+determines these rates for each evolving fuel mixture. The
+\texttt{EVO:} module updates the densities between prescribed
+exposure points and stores the history in an XSM object.
+\texttt{NOEX} disables linear extrapolation of the microscopic
+reaction rates across a depletion stage. A transport
+solution is obtained at every exposure point. Resonance self-shielding
+is initialized in fresh fuel and recomputed from the updated
+microscopic compositions at 5, 15, and \(30\,\burnunit\).
+Between those refreshes, transport uses the evolving mixture
+densities with the current shielded microscopic data. This cadence
+forms part of the numerical approximation.
+
+The input specific power follows from \(q_0=104.307\
+\mathrm{W/cm^3}\), the square side \(L\), and the initial
+heavy-metal mass per axial centimeter \(m'_{{\rm HM},0}\),
+\begin{align}
+ m'_{{\rm HM},0}&=\rho_f w_{\rm U} A_f
+             =1274.86955\ \mathrm{g/cm},\\
+ P_{\rm sp}&=\frac{q_0 L^2}{m'_{{\rm HM},0}}
+             =\SpecificPower\ \mathrm{MW/t_{HM}} .
+ \label{eq:power}
+\end{align}
+The numerator in the second line is a power per axial centimeter.
+Division by the initial mass per centimeter gives \(\mathrm{W/g}\),
+numerically equivalent to \(\mathrm{MW/t}\).
+Burnup is the integrated fuel power per initial heavy-metal mass.
+For the nominal input schedule at constant specific power,
+\begin{align}
+ b(t)&=\frac{1}{M_{{\rm HM},0}}\int_0^t P_{\rm fuel}(t')\,\dd t',\\
+ t(30)&=\frac{30\,000\ \mathrm{MWd/t_{HM}}}
+               {\SpecificPower\ \mathrm{MW/t_{HM}}}
+       =\EndDays\ \mathrm d .
+ \label{eq:burnup}
+\end{align}
+The 21 irradiation intervals and the fresh state form the 22-state
+series. DRAGON5 gives a realized final fuel exposure of
+\(29.99922\,\burnunit\) in \texttt{FUEL BURNUP}. Four independent
+calculations read the fuel densities
+from the same XSM state at \(15\,\burnunit\). They comprise the
+reference and the three cases specified in Table~\ref{tab:react}.
+The branch calculations repeat the self-shielding and transport
+solutions at their prescribed conditions.
+
+\FloatBarrier
+\section{Fresh multiplication and nominal irradiation}
+\label{sec:history}
+
+\subsection{Fresh lattice}
+
+The standalone fresh calculation and the initial state of the
+irradiation history give the same multiplication factor at
+the precision printed by \texttt{PWR\_KINF},
+\begin{equation}
+ \kinf(0)=\KFresh .
+ \label{eq:fresh-k}
+\end{equation}
+In this configuration, the infinite lattice produces more
+neutrons through fission than it loses through absorption at
+the calculated eigenfunction. Section~\ref{sec:discussion}
+relates this interpretation to the integrated DRAGON5 balance.
+
+\subsection{Burnup curve}
+
+The nominal history reached \(\kinf=\KMiddle\) at
+\(15\,\burnunit\) and \(\kinf=\KEnd\) at \(30\,\burnunit\).
+The first interval decreased the multiplication factor by
+\begin{equation}
+ \kinf(0)-\kinf(0.1)=1.3282760-1.2801150=0.0481610.
+ \label{eq:first-drop}
+\end{equation}
+The sampled history decreases monotonically. In the two states
+bracketing unity, \((b_a,k_a)=(25,1.0023000)\) and
+\((b_b,k_b)=(27.5,0.9824445)\). Linear interpolation gives
+\begin{equation}
+ b_{\kinf=1}
+ \simeq b_a+(b_b-b_a)\frac{k_a-1}{k_a-k_b}
+ =25+2.5\frac{1.0023000-1}{1.0023000-0.9824445}
+ =\CriticalB\,\burnunit .
+ \label{eq:crossing}
+\end{equation}
+This crossing applies to the reflective lattice. Leakage and
+the configuration of a finite core contribute to its own
+multiplication factor.
+
+\begin{figure}[tbp]
+  \centering
+  \MultiplicationFigure
+  \caption{Infinite multiplication factor during nominal irradiation.
+  Markers identify the 22 DRAGON5 transport states. The vertical
+  reference identifies the exposure used in the branch calculations.}
+  \label{fig:history}
+\end{figure}
+
+\FloatBarrier
+\section{Reactivity perturbations at 15 GWd/tHM}
+\label{sec:branches}
+
+The reference and the three branches use the same irradiated
+fuel composition. Reactivity is the change in neutron population
+per generation relative to the final population. For an eigenvalue
+\(k\), multiplying the dimensionless reactivity difference by
+\(10^5\) expresses it in pcm,
+\begin{align}
+ \rho(k)&=\frac{k-1}{k}=1-\frac{1}{k},\\
+ \Delta\rho_{j,\rm pcm}
+ &=10^5[\rho(k_j)-\rho(k_{\rm ref})]
+   =10^5\left(\frac{1}{k_{\rm ref}}-\frac{1}{k_j}\right).
+ \label{eq:rho}
+\end{align}
+The two temperature coefficients are secant slopes between the
+nominal conditions and the independently perturbed state.
+Substituting the DRAGON5 eigenvalues gives
+\begin{align}
+ \alpha_{T_m}
+ &=\frac{10^5}{10\ \mathrm K}
+ \left(\frac{1}{\KRef}-\frac{1}{\KMod}\right)
+ =\AlphaM\ \mathrm{pcm/K}, \label{eq:alpha-mod}\\
+ \alpha_{T_f}
+ &=\frac{10^5}{10\ \mathrm K}
+ \left(\frac{1}{\KRef}-\frac{1}{\KFuel}\right)
+ =\AlphaF\ \mathrm{pcm/K}, \label{eq:alpha-fuel}\\
+ \Delta\rho_{\rm ins,pcm}
+ &=10^5\left(\frac{1}{\KRef}-\frac{1}{\KAbs}\right)
+ =\RodWorth\ \mathrm{pcm}.
+ \label{eq:worth}
+\end{align}
+The negative signs describe a loss of reactivity relative to the
+reference. The signed absorber worth is the full difference at
+nominal temperatures.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Independent perturbations at \(15\,\burnunit\).}
+  \label{tab:react}
+  \begin{tabularx}{\linewidth}{@{}Xrrrll@{}}
+    \toprule
+    State & \(T_m\) (K) & \(T_f\) (K) & \(\kinf\) &
+       \(\Delta\rho\) (pcm) & Coefficient (pcm/K) \\
+    \midrule
+    Reference    & 570 & 1100 & \KRef & \(0\) & \\
+    Moderator    & 580 & 1100 & \KMod & \(\DeltaM\) & \(\AlphaM\) \\
+    Fuel         & 570 & 1110 & \KFuel & \(\DeltaF\) & \(\AlphaF\) \\
+    Absorbers in & 570 & 1100 & \KAbs & \(\RodWorth\) & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Accumulated actinide fissions from 0 to 30 GWd/tHM}
+\label{sec:actinides}
+
+\subsection{Fuel-volume averaging and normalization}
+
+For a modeled pin \(r\), let \(m_r\) be its multiplicity in the
+full assembly. It is four on a symmetry axis or diagonal and
+eight for an interior pin of the octant. Each of the two fuel
+rings occupies half the pellet area. The resulting average is
+\begin{equation}
+ \overline N_i(b)
+ =\frac{1}{264}\sum_{r\in\mathrm{octant}}m_r
+   \frac{N_{i,r,1}(b)+N_{i,r,2}(b)}{2},
+ \qquad \sum_r m_r=264.
+ \label{eq:averaging}
+\end{equation}
+A mass fraction within heavy metal at exposure \(b\) is
+\begin{equation}
+ w_i(b)=
+ \frac{\overline N_i(b)M_i}
+      {\sum_{j\in\mathrm{HM}}\overline N_j(b)M_j}.
+ \label{eq:mass-fraction}
+\end{equation}
+The denominator varies with irradiation. The inventory
+balance therefore uses number densities and a fixed reference.
+For both estimates that reference is the sum of the initial
+U-235 and U-238 densities,
+\begin{equation}
+ \begin{aligned}
+ N_0&=\overline N_{235}(0)+\overline N_{238}(0)\\
+    &=(7.04320\times10^{-4}+2.24800\times10^{-2})\,\nunit\\
+    &=\NInitial\,\nunit .
+ \end{aligned}
+ \label{eq:denominator}
+\end{equation}
+
+\begin{figure}[tbp]
+  \centering
+  \InventoryFigure
+  \caption{Fuel-volume-averaged U-235 and Pu-239 inventories.
+  The points show number densities present at each exposure.}
+  \label{fig:inventory}
+\end{figure}
+
+\subsection{U-235 fissions}
+
+In the simplified inventory model, accumulated absorptions
+explain the loss of U-235. The volumetric absorption rate
+is the sum of the capture and fission rates. Ignoring other
+source and loss terms gives
+\begin{align}
+ \frac{\dd\overline N_{235}}{\dd t}
+ &\simeq-\bigl(\overline R_{\gamma,235}+\overline R_{f,235}\bigr),\\
+ A_{235}
+ &=\int_0^{t_{30}}\bigl(\overline R_{\gamma,235}
+                    +\overline R_{f,235}\bigr)\,\dd t\notag\\
+ &\simeq\overline N_{235}(0)-\overline N_{235}(30)
+   =\AUSolved\,\nunit,\\
+ F_{235}&\simeq0.85\,A_{235}=4.36059\times10^{-4}\,\nunit,\\
+ f_{235}&=100\,\frac{F_{235}}{N_0}=\UFission\,\%.
+ \label{eq:f235}
+\end{align}
+The inventory estimator assumes a U-235 fission-to-absorption
+ratio of 0.85. The percentage represents
+about \(1.88\) U-235 fissions per 100 initial U-235 and U-238 atoms.
+
+\subsection{Pu-239 production and fissions}
+
+The reduced mass-239 chain starts with neutron capture by U-238
+and proceeds by two beta decays,
+\begin{equation}
+ \iso{238}{U}\xrightarrow{(n,\gamma)}\iso{239}{U}
+   \xrightarrow{\beta^-}\iso{239}{Np}
+   \xrightarrow{\beta^-}\iso{239}{Pu}.
+ \label{eq:puchain}
+\end{equation}
+Writing \(N_U,N_N,N_P\) for the fuel-averaged densities of the
+three mass-239 nuclides, the chain balances are
+\begin{align}
+ \dot N_U &= \overline R_{\gamma,238}-\lambda_U N_U,\\
+ \dot N_N &= \lambda_U N_U-\lambda_N N_N,\\
+ \dot N_P &= \lambda_N N_N-\overline R_{a,239}.
+ \label{eq:precursors}
+\end{align}
+Summing the equations eliminates the decay-transfer terms.
+On integration, with \(C_{238}=\int_0^{t_{30}}\overline R_{\gamma,238}\dd t\)
+and \(\Delta N_i=N_i(t_{30})-N_i(0)\), this gives
+\begin{equation}
+ A_{239}=C_{238}-\Delta N_U-\Delta N_N-\Delta N_P .
+ \label{eq:summed-chain}
+\end{equation}
+The main approximation assigns the U-238 loss to capture and
+neglects the residual U-239 and Np-239 inventories. Assuming a
+Pu-239 fission-to-absorption ratio of 0.64 gives
+\begin{align}
+ C_{238}&\simeq\overline N_{238}(0)-\overline N_{238}(30)
+          =5.19735\times10^{-4}\,\nunit,\\
+ A_{239}&\simeq C_{238}-\Delta N_P=\APuSolved\,\nunit,\\
+ F_{239}&\simeq0.64\,A_{239}=2.55744\times10^{-4}\,\nunit,\\
+ f_{239}&=100\,\frac{F_{239}}{N_0}=\PuFission\,\%.
+ \label{eq:fission}
+\end{align}
+The final Pu-239 density in Fig.~\ref{fig:inventory} is the
+remaining inventory. The cumulative fission estimate also accounts
+for Pu-239 produced and then consumed during irradiation. Retaining
+the recorded Np-239 increment in Eq.~\eqref{eq:summed-chain} gives
+\begin{equation}
+ f_{239}^{(\mathrm{Np})}
+ =100\,\frac{0.64\left(A_{239}-2.26659\times10^{-6}\,\nunit\right)}
+               {N_0}
+ =\PuWithNp\,\%.
+ \label{eq:np}
+\end{equation}
+Table~\ref{tab:inventory} gives the underlying inventories. The
+available history exposes no separate U-239 density. The
+approximation for \(C_{238}\) also neglects fission and other
+destruction channels in U-238.
+
+\FloatBarrier
+\input{discussion.tex}
+
+\section{Conclusions}
+
+The calculated infinite multiplication factor decreased across the
+nominal irradiation history. At \(15\,\burnunit\), raising water
+temperature caused a larger loss of reactivity than raising fuel
+temperature by the same \(10\ \mathrm K\). Inserting the guide-tube
+absorbers took the calculated multiplication factor below unity and
+redistributed the normalized power across the assembly. The
+actinide balance quantifies cumulative fissions relative to the
+initial population of the two principal uranium isotopes.
+
+\section*{Data and input availability}
+
+The CLE-2000 inputs and native DRAGON5 listings are grouped by file
+type. The numerical series and plot data are included as LaTeX source.
+Appendices~\ref{app:inputs} and \ref{app:results} document how the
+records were used and give the input listings.
+
+\appendix
+\input{appendices.tex}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{hebert} A. H\'ebert, \emph{Applied Reactor Physics},
+third ed., Presses Internationales Polytechnique, Montr\'eal, 2020.
+\bibitem{dragonmanual} G. Marleau, A. H\'ebert, R. Roy,
+\emph{A User Guide for DRAGON Version5}, technical report IGE-335,
+Polytechnique Montr\'eal, 2026. \url{https://merlin.polymtl.ca/version5.htm}
+\bibitem{libraries} DRAGON/Donjon cross-section libraries, OECD
+Nuclear Energy Agency Data Bank. \url{https://git.oecd-nea.org/dragon/libraries}
+\bibitem{endf} Cross Section Evaluation Working Group, \emph{ENDF/B-VIII.1},
+National Nuclear Data Center. \url{https://www.nndc.bnl.gov/endf-releases/?version=B-VIII.1}
+\bibitem{iapws} International Association for the Properties of Water and Steam,
+\emph{Revised Release on the IAPWS Industrial Formulation 1997 for
+the Thermodynamic Properties of Water and Steam}, 2012.
+\url{https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf}
+\end{thebibliography}
+\end{document}

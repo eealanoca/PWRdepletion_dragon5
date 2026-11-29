@@ -1,0 +1,308 @@
+\section{Nominal irradiation history}
+\label{app:results}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{DRAGON5 nominal exposure, infinite multiplication, and
+  fuel-volume-averaged isotope number densities. Densities are in
+  \(\mathrm{atom/(barn\,cm)}\).}
+  \label{tab:history}
+  \pgfplotstabletypeset[
+    columns={b,k,u,pu},
+    columns/b/.style={column name={\(b\) (\(\burnunit\))}, fixed,
+      precision=1,zerofill,column type=r},
+    columns/k/.style={column name={\(\kinf\)},fixed,precision=7,zerofill,column type=r},
+    columns/u/.style={column name={U-235},sci,precision=4,column type=r},
+    columns/pu/.style={column name={Pu-239},sci,precision=4,column type=r},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule}
+  ]{\historydata}
+\end{table}
+
+\FloatBarrier
+\clearpage
+\section{Input configuration and reproducibility}
+\label{app:inputs}
+
+\subsection{CLE-2000 objects and modules}
+
+\texttt{LINKED\_LIST} declares in-memory geometry, tracking,
+microscopic-library, system, flux, and editing objects.
+\texttt{G2S:} writes the surface description to \texttt{Surf},
+an ASCII sequence. \texttt{SALT:} writes the trajectories to the
+binary sequence \texttt{Tracks}. The XSM object \texttt{Evo}
+is stored in \texttt{history.xsm}. The irradiation input creates
+that history and the four branch inputs read it. Each case uses
+an independent working directory for its local files.
+
+\subsection{Octant expansion and material parameters}
+
+Each of \texttt{GeoSS} and \texttt{GeoMoc} defines the same
+triangular octant of a \(17\times17\) lattice. The first is
+used for the resonance-shielding collision-probability calculation.
+The second includes the explicit mesh for the surface-tracking
+chain. A pin name \texttt{Pij} gives its coordinates in the
+representative octant \(i\ge j\ge0\). Reflection across the
+axes and diagonal reconstructs the full lattice. Names \texttt{I}
+and \texttt{G} denote the instrument and guide tubes. The variant
+with inserted absorbers modifies \texttt{G} alone.
+For a full-lattice index \((i,j)\), the corresponding octant
+indices and multiplicity are
+\begin{equation}
+ a=\max(|i|,|j|),\qquad b=\min(|i|,|j|),\qquad
+ m(a,b)=
+ \begin{cases}
+  1,&a=b=0,\\
+  4,&a>0,\ b\in\{0,a\},\\
+  8,&0<b<a .
+ \end{cases}
+ \label{eq:octant}
+\end{equation}
+The guide positions are \((3,0),(3,3),(5,5),(6,0),(6,3)\)
+in the representative octant. Four have multiplicity 4 and one
+has multiplicity 8, giving 24 guide tubes. The central instrument
+tube has multiplicity 1, leaving \(17^2-24-1=264\) fuel positions.
+
+The pin templates use \texttt{CARCEL}, with radius entries
+for fuel rings, gap, and cladding. The fuel-ring division is
+\(0.409575/\sqrt{2}=0.28961326\ \mathrm{cm}\).
+Each tube definition gives a set of radial interfaces and the
+associated mixture indices. \texttt{MIX 1} is light water.
+Mixtures 2 through 5 are the gap, fuel cladding, tube walls,
+and the absorber, respectively. The absorber contains C, B-10,
+B-11, O, and Al with mass percentages 2.17119, 1.44015, 6.37690,
+42.35216, and 47.65959. Zircaloy-2 is represented by the
+zirconium isotope distribution and its alloy constituents as
+specified in the input. Table~\ref{tab:guide} gives the ordered
+inserted regions.
+
+The area of any annular region between boundaries \(R_{j-1}\)
+and \(R_j\) and the B-10 number density of the absorber are
+\begin{align}
+ A_j&=\pi(R_j^2-R_{j-1}^2),\qquad
+ A_{\rm abs}=\pi(0.325^2-0.250^2)=0.13548\ \mathrm{cm^2},\\
+ N_{\mathrm{B10}}&=10^{-24}N_A\,
+  \frac{(1.27\ \mathrm{g/cm^3})(0.0144015)}
+       {10.01294\ \mathrm{g/mol}}
+  \simeq1.1000\times10^{-3}\,\nunit .
+ \label{eq:absorber-density}
+\end{align}
+The area here is for one full guide location.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Concentric regions of an inserted guide tube.}
+  \label{tab:guide}
+  \begin{tabularx}{.86\linewidth}{@{}llX@{}}
+    \toprule
+    Radius interval (cm) & Mixture & Material \\
+    \midrule
+    \(0\)--\(0.175\) & 1 & Water \\
+    \(0.175\)--\(0.250\) & 4 & Structural wall \\
+    \(0.250\)--\(0.325\) & 5 & Boron-bearing absorber \\
+    \(0.325\)--\(0.400\) & 4 & Structural wall \\
+    \(0.400\)--\(0.5715\) & 1 & Water in guide tube \\
+    \(0.5715\)--\(0.6120\) & 4 & Guide-tube wall \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Execution sequence and calculation blocks}
+
+\texttt{LIB:} selects the DRAGLIB file and populates the
+microscopic cross-section object. \texttt{EVOL} marks each fuel
+mixture for depletion. \texttt{USS:} makes the self-shielded
+library. \texttt{ASM:} builds the transport system and
+\texttt{FLU: TYPE K} solves the eigenvalue equation.
+\texttt{GREP:} reads the eigenvalue. \texttt{EVO:} couples the
+flux to depletion using the specified beginning and end time and
+the imposed power. \texttt{LIB: BURN 16} transfers the saved
+densities at \(15\,\burnunit\) to the branch-specific mixture
+library. \texttt{EDI: MERG MIX} aggregates reaction and heat edits
+by mixture, while \texttt{MERG COMP} aggregates the entire
+assembly for the spectrum diagnostic. \texttt{DELETE:} releases
+transient objects, and \texttt{END:} ends the calculation.
+
+\subsection{Execution}
+
+The run records were generated using all 12 logical processors
+available to the calculation. The nominal history used 12 OpenMP
+threads. The independent fresh and branch calculations used
+concurrent processes with a combined budget of 12 threads.
+The commands below illustrate the execution from the project
+directory in a shell, with \texttt{DRAGON} set to the installed
+binary and \texttt{LIBRARY} set to the installed compressed
+library. The files remain in the \texttt{inputs/} and
+\texttt{outputs/} directories.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true]
+project=$PWD
+work=$(mktemp -d)
+gzip -dc "$LIBRARY" > "$work/DRGLIB"
+(
+  cd "$work"
+  OMP_NUM_THREADS=12 "$DRAGON" < "$project/inputs/irradiation.x2m" \
+    > "$project/outputs/irradiation.result" 2>&1
+)
+\end{lstlisting}
+
+An independent branch uses its own working directory with
+\texttt{DRGLIB} and \texttt{history.xsm} present. The latter can
+be recovered by decompressing the archived output. The same
+redirection pattern is used with the selected input and result name.
+The completion marker \texttt{PWR\_RUN\_OK} precedes the normal
+DRAGON5 termination banner. \RyNumericalNote\ The listings report
+floating-point status flags. Zero-volume entries in the
+mixture edits can produce undefined averaged flux values.
+The eigenvalues, heat densities used for all fuel rings, and
+assembly-integrated spectrum values were finite.
+
+\clearpage
+\lstdefinestyle{dragon}{
+  basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+  keepspaces=true, breaklines=true, numbers=left, numbersep=8pt,
+  numberstyle=\tiny\color{black!62}, showstringspaces=false,
+  frame=single, rulecolor=\color{black!24}, xleftmargin=1.45em
+}
+\subsection{Fresh assembly}
+\lstinputlisting[style=dragon,caption={\texttt{fresh.x2m}}]{inputs/fresh.x2m}
+\clearpage
+\subsection{Nominal irradiation}
+\lstinputlisting[style=dragon,caption={\texttt{irradiation.x2m}}]{inputs/irradiation.x2m}
+\clearpage
+\subsection{Reference at 15 GWd/tHM}
+\lstinputlisting[style=dragon,caption={\texttt{reference\_15.x2m}}]{inputs/reference_15.x2m}
+\clearpage
+\subsection{Moderator temperature increase}
+\lstinputlisting[style=dragon,caption={\texttt{moderator\_15.x2m}}]{inputs/moderator_15.x2m}
+\clearpage
+\subsection{Fuel temperature increase}
+\lstinputlisting[style=dragon,caption={\texttt{fuel\_15.x2m}}]{inputs/fuel_15.x2m}
+\clearpage
+\subsection{Absorber insertion}
+\lstinputlisting[style=dragon,caption={\texttt{absorber\_15.x2m}}]{inputs/absorber_15.x2m}
+
+\clearpage
+\section{Supplementary DRAGON5 calculation data}
+\label{app:complement}
+
+\subsection{Fuel inventories and native records}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fuel-volume-averaged inventories used by the actinide
+  balance. Densities are in \(\mathrm{atom/(barn\,cm)}\).}
+  \label{tab:inventory}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Isotope & Fresh & At \(30\,\burnunit\) \\
+    \midrule
+    \InventoryRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The main actinide estimates use Eqs.~\eqref{eq:f235} and \eqref{eq:fission}. The
+available \texttt{ISOTOPESUSED} record contains Np-239 and
+Pu-239, and the regional isotope list does not expose a separate
+U-239 number-density entry. Accordingly, the sensitivity estimate
+retains only the available Np-239 precursor inventory. All
+simulation-derived quantities were obtained from the DRAGON5
+records summarized in Table~\ref{tab:records}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Native DRAGON5 records associated with the reported values.}
+  \label{tab:records}
+  \begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
+    \toprule
+    Quantity & Record \\
+    \midrule
+    Multiplication factors & \texttt{PWR\_KINF}, based on
+      \texttt{K-EFFECTIVE}, in the six \texttt{.result} files. \\
+    Realized burnup & \texttt{FUEL BURNUP} from \texttt{EVO:}
+      in \deck{outputs/irradiation.result}. \\
+    Isotopic inventory & \texttt{ISOTOPESUSED}, \texttt{ISOTOPESMIX},
+      and \texttt{ISOTOPESDENS} read by \texttt{UTL:}. \\
+    Pin power & \texttt{EDIHFC} after \texttt{PWR\_PIN\_POWER}.
+      Fuel mixture indices 7 through 84 enumerate the two pellet
+      rings of each inequivalent fuel pin. \\
+    Spectrum diagnostics & \texttt{EDI:} after \texttt{PWR\_SPECTRUM}.
+      The two assembly-integrated fluxes and \texttt{NU*FISSION}
+      rates give the ratios in Table~\ref{tab:spectrum}. \\
+    Branch inventory & \deck{outputs/history.xsm.gz}, the compressed
+      native irradiation history. The branch inputs recover state 16. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+\subsection{Neutron-balance and reactivity precision}
+
+The two condensed \texttt{NU*FISSION} entries were summed to
+recover the diagnostic production rate \(P_{\rm EDI}\).
+The two \texttt{ABSORPTION} entries give \(A_{\rm EDI}\)
+under the same flux normalization. Their ratio was compared with
+the reported eigenvalue using Eq.~\eqref{eq:globalbalance}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Neutron balance reconstructed from the native two-group
+  listings. The last column is the reported \texttt{PWR\_KINF}.}
+  \label{tab:balance}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    State & \(P_{\rm EDI}\) & \(A_{\rm EDI}\) &
+      \(P_{\rm EDI}/A_{\rm EDI}\) & \(\kinf\) \\
+    \midrule
+    Fresh            & 1.328275 & 0.999997 & 1.3282790 & 1.3282760 \\
+    0.1 GWd/tHM      & 1.280118 & 0.999997 & 1.2801218 & 1.2801150 \\
+    15 GWd/tHM       & 1.091419 & 0.999997 & 1.0914223 & 1.0914200 \\
+    30 GWd/tHM       & 0.962633 & 0.999997 & 0.9626359 & 0.9626331 \\
+    Reference branch & 1.091418 & 0.999997 & 1.0914213 & 1.0914200 \\
+    Moderator branch & 1.086673 & 0.999997 & 1.0866763 & 1.0866750 \\
+    Fuel branch      & 1.091162 & 1.000001 & 1.0911609 & 1.0911630 \\
+    Inserted branch  & 0.972211 & 0.999997 & 0.9722139 & 0.9722124 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The largest absolute discrepancy is \(6.8\times10^{-6}\) in
+\(k\). The diagnostic combines rounded reaction-rate entries.
+For coefficients derived directly from the reported eigenvalues,
+differentiate Eq.~\eqref{eq:rho} with respect to both eigenvalues.
+With \(\varepsilon_{\rm ref}\) and \(\varepsilon_j\) denoting
+their rounding bounds, the first-order propagation is
+\begin{equation}
+ |\delta(\Delta\rho_{j,\rm pcm})|
+ \lesssim 10^5\left(\frac{\varepsilon_{\rm ref}}{k_{\rm ref}^2}
+                      +\frac{\varepsilon_j}{k_j^2}\right).
+ \label{eq:kround}
+\end{equation}
+The printed scientific notation gives half-unit bounds
+of \(5\times10^{-7}\) for the branch eigenvalues above one and
+\(5\times10^{-8}\) for the inserted branch. This corresponds to
+about \(0.0085\ \mathrm{pcm/K}\) for a thermal coefficient and
+\(0.0473\ \mathrm{pcm}\) for insertion.
+
+\subsection{Pin-map precision}
+
+Let \(\widetilde P_r\) be the decoded pin heat measure in
+Eq.~\eqref{eq:pinpower}. If its absolute print-rounding error is
+bounded by \(\epsilon_r\), and \(H=\langle\widetilde P\rangle_{\rm fuel}\)
+has error bounded by \(\epsilon_H\), then the true ratio is enclosed by
+\begin{equation}
+ \frac{\widetilde P_r-\epsilon_r}{H+\epsilon_H}
+ \ \leq\ p_r\ \leq\
+ \frac{\widetilde P_r+\epsilon_r}{H-\epsilon_H}.
+ \label{eq:pin-rounding}
+\end{equation}
+Applying this to the reference and fuel-temperature listings gives
+a bound of about \(5.7\times10^{-4}\) pp on the branch difference
+from printed heat densities. The corresponding bound for a
+neighbor contrast in Eq.~\eqref{eq:grad} is about
+\(9.1\times10^{-4}\ \mathrm{pp/cm}\), found by summing the two
+pin-wise bounds and dividing by the lattice pitch. This establishes
+the resolution of the derived spatial response to fuel heating.

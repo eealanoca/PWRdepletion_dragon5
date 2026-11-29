@@ -1,0 +1,75 @@
+% Numeric values derived from native DRAGON5 listings.
+\newcommand{\KFresh}{1.3282760}
+\newcommand{\KMiddle}{1.0914200}
+\newcommand{\KEnd}{0.9626331}
+\newcommand{\SpecificPower}{37.52981}
+\newcommand{\EndDays}{799.36}
+\newcommand{\DeltaKFirst}{0.04816}
+\newcommand{\XeEarly}{7.7886\times10^{-9}}
+\newcommand{\UDepleted}{72.84}
+\newcommand{\CriticalB}{25.290}
+\newcommand{\KRef}{1.0914200}
+\newcommand{\KMod}{1.0866750}
+\newcommand{\KFuel}{1.0911630}
+\newcommand{\KAbs}{0.9722124}
+\newcommand{\DeltaM}{-400.078}
+\newcommand{\DeltaF}{-21.580}
+\newcommand{\RodWorth}{-11234.426}
+\newcommand{\AlphaM}{-40.0078}
+\newcommand{\AlphaF}{-2.1580}
+\newcommand{\NInitial}{2.31843\times10^{-2}}
+\newcommand{\AUSolved}{5.13011\times10^{-4}}
+\newcommand{\APuSolved}{3.99600\times10^{-4}}
+\newcommand{\UFission}{1.88084}
+\newcommand{\PuFission}{1.10309}
+\newcommand{\PuWithNp}{1.09683}
+\newcommand{\NumAdjacent}{96}
+\newcommand{\RodAdjacent}{-4.474}
+\newcommand{\RodOther}{2.556}
+\newcommand{\RyNumericalNote}{The last nominal \texttt{EVO:} burnup differs from the target by less than \(0.002\,\burnunit\).}
+\pgfplotstableread{
+b k u pu
+0.0 1.3282760 7.04320000e-04 0.00000000e+00
+0.1 1.2801150 7.01442197e-04 4.00194924e-07
+0.5 1.2686580 6.90098636e-04 4.85401591e-06
+1.0 1.2617160 6.76228712e-04 1.10002939e-05
+2.0 1.2492750 6.49446212e-04 2.22703409e-05
+3.0 1.2357990 6.23819773e-04 3.23107652e-05
+4.0 1.2219640 5.99234470e-04 4.13097500e-05
+5.0 1.2080460 5.75602197e-04 4.94055758e-05
+6.0 1.1945940 5.52845076e-04 5.67228636e-05
+7.0 1.1815520 5.30916439e-04 6.33396742e-05
+8.0 1.1689460 5.09769924e-04 6.93313106e-05
+9.0 1.1567750 4.89362348e-04 7.47625227e-05
+10.0 1.1450230 4.69661742e-04 7.96893258e-05
+11.0 1.1336610 4.50635379e-04 8.41603333e-05
+12.5 1.1173170 4.23305227e-04 9.00719394e-05
+15.0 1.0914200 3.80789545e-04 9.81044242e-05
+17.5 1.0674610 3.41749091e-04 1.04498894e-04
+20.0 1.0447330 3.05966818e-04 1.09493189e-04
+22.5 1.0230460 2.73218182e-04 1.13353947e-04
+25.0 1.0023000 2.43307955e-04 1.16300939e-04
+27.5 0.9824445 2.16060530e-04 1.18512144e-04
+30.0 0.9626331 1.91309470e-04 1.20134409e-04
+}\historydata
+\newcommand{\SpectrumRows}{%
+Fresh & 0.214553 & 81.282\,\% \\
+0.1 GWd/tHM & 0.207538 & 80.621\,\% \\
+30 GWd/tHM & 0.169832 & 81.394\,\% \\
+Reference at 15 GWd/tHM & 0.172701 & 80.985\,\% \\
+Moderator increase & 0.167478 & 80.526\,\% \\
+Fuel increase & 0.172662 & 80.982\,\% \\
+Absorbers inserted & 0.143405 & 78.302\,\% \\
+}
+\newcommand{\InventoryRows}{%
+U-235 & \(7.04320\times10^{-4}\) & \(1.91309\times10^{-4}\) \\
+U-236 & \(0\) & \(8.48300\times10^{-5}\) \\
+U-238 & \(2.24800\times10^{-2}\) & \(2.19603\times10^{-2}\) \\
+Xe-135 & \(0\) & \(7.06556\times10^{-9}\) \\
+Sm-149 & \(0\) & \(7.59100\times10^{-8}\) \\
+Np-239 & \(0\) & \(2.26659\times10^{-6}\) \\
+Pu-239 & \(0\) & \(1.20134\times10^{-4}\) \\
+Pu-240 & \(0\) & \(4.66447\times10^{-5}\) \\
+Pu-241 & \(0\) & \(2.77017\times10^{-5}\) \\
+}
+\input{pin_fields.tex}
